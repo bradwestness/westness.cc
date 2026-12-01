@@ -1,93 +1,124 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="portfolio-hero">
-    <div class="container wide hero-grid">
-        <div class="hero-copy">
-            <p class="hero-badge">Software Architect &middot; Rust &amp; .NET &middot; Wisconsin</p>
-            <h1>Hi, I'm Brad Westness.</h1>
-            <p class="hero-lead">
-                I design and build developer tools, compiler analyzers, WebAssembly apps, and self-hosted software.
-                This is the home for my open-source projects and <code>*.westness.cc</code> web services.
-            </p>
-            <div class="hero-actions">
-                <a role="button" href="#projects">Explore Projects</a>
-                <a role="button" class="outline" href="{{ config.extra.blog_url }}/">Read the Blog &rarr;</a>
-                <a role="button" class="secondary outline" href="https://github.com/bradwestness" target="_blank" rel="noopener">
-                    {{ <icon name="github" /> }}
-                    <span>GitHub</span>
-                </a>
-            </div>
-        </div>
-        <div class="hero-portrait">
-            <div class="portrait-frame">
-                <img src="{{ config.extra.logo }}" alt="{{ config.extra.default_image_alt }}" width="260" height="260" />
-            </div>
-        </div>
-    </div>
-</section>
-
 <section id="projects" class="projects-section container wide" aria-labelledby="projects-heading">
     <div class="section-heading">
         <div>
-            <p class="section-kicker">Selected Work</p>
-            <h2 id="projects-heading">Open-Source Projects</h2>
+            <p class="section-kicker">Brad Westness &middot; Portfolio</p>
+            <h1 id="projects-heading">Open-Source Projects</h1>
+            <p class="section-subtitle">Developer tools, compiler analyzers, WebAssembly apps, and self-hosted software.</p>
         </div>
-        <span class="section-count">{{ section.extra.projects | length }} projects</span>
+        <span class="section-count" data-album-counter>01 / 0{{ section.extra.projects | length }}</span>
     </div>
 
-    <div class="project-grid">
-        {% for project in section.extra.projects %}
-        {%- set primary_url = project.url | default(value=project.repo) -%}
-        {%- set img_style = project.image_style | default(value="cover") -%}
-        <article class="project-card">
-            <a class="project-card-stage{% if img_style == 'logo' %} is-logo{% elif img_style == 'banner' %} is-banner{% endif %}" href="{{ primary_url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                {% if project.image is defined and project.image != "" %}
-                {%- set img_alt = project.image_alt | default(value=project.name) -%}
-                {{ <responsive_image src={project.image} alt={img_alt} sizes="(min-width: 1200px) 560px, (min-width: 768px) 48vw, calc(100vw - 2rem)" loading="lazy" /> }}
-                {% else %}
-                <span class="placeholder">{{ project.name }}</span>
-                {% endif %}
-            </a>
-            <div class="project-card-body">
-                <div class="project-card-header">
-                    <h3 class="project-card-title">
-                        <a href="{{ primary_url }}" target="_blank" rel="noopener">{{ project.name }}</a>
-                    </h3>
-                    {% if project.url is defined and project.url != "" %}
-                    <a class="project-host" href="{{ project.url }}" target="_blank" rel="noopener">{{ project.url | trim_start(pat="https://") | trim_start(pat="http://") }}</a>
+    <div class="album-showcase" data-album-showcase>
+        <div class="album-stage" data-album-stage tabindex="0" role="region" aria-roledescription="carousel" aria-label="Open-source project showcase">
+            <div class="album-track" data-album-track>
+                {% for project in section.extra.projects %}
+                {%- set img_style = project.image_style | default(value="cover") -%}
+                <button
+                    type="button"
+                    class="album-cover{% if img_style == 'logo' %} is-logo{% elif img_style == 'banner' %} is-banner{% endif %}{% if loop.index0 == 0 %} is-active{% endif %}"
+                    data-album-item="{{ loop.index0 }}"
+                    aria-label="Select {{ project.name }}"
+                    aria-pressed="{% if loop.index0 == 0 %}true{% else %}false{% endif %}">
+                    <span class="album-art">
+                        {% if project.image is defined and project.image != "" %}
+                        {%- set img_alt = project.image_alt | default(value=project.name) -%}
+                        {{ <responsive_image src={project.image} alt={img_alt} sizes="(min-width: 768px) 320px, 240px" loading="eager" /> }}
+                        {% else %}
+                        <span class="placeholder">{{ project.name }}</span>
+                        {% endif %}
+                    </span>
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="album-scrubber-bar">
+            <button type="button" class="scrubber-btn" data-album-prev aria-label="Previous project" title="Previous project">
+                {{ <icon name="chevron-left" /> }}
+            </button>
+
+            <div class="scrubber-track-wrap">
+                <input
+                    type="range"
+                    class="album-scrubber"
+                    data-album-scrubber
+                    min="0"
+                    max="{{ section.extra.projects | length - 1 }}"
+                    step="0.001"
+                    value="0"
+                    aria-label="Scrub through projects" />
+                <div class="scrubber-labels" role="tablist" aria-label="Projects">
+                    {% for project in section.extra.projects %}
+                    <button
+                        type="button"
+                        role="tab"
+                        class="scrubber-tab{% if loop.index0 == 0 %} is-active{% endif %}"
+                        data-album-tab="{{ loop.index0 }}"
+                        aria-selected="{% if loop.index0 == 0 %}true{% else %}false{% endif %}"
+                        aria-controls="project-panel-{{ loop.index0 }}">
+                        {{ project.name }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <button type="button" class="scrubber-btn" data-album-next aria-label="Next project" title="Next project">
+                {{ <icon name="chevron-right" /> }}
+            </button>
+        </div>
+
+        <div class="album-details">
+            {% for project in section.extra.projects %}
+            {%- set primary_url = project.url | default(value=project.repo) -%}
+            <article
+                id="project-panel-{{ loop.index0 }}"
+                class="project-detail{% if loop.index0 == 0 %} is-active{% endif %}"
+                data-album-panel="{{ loop.index0 }}"
+                role="tabpanel"
+                {% if loop.index0 != 0 %}hidden{% endif %}>
+                <div class="project-detail-body">
+                    <div class="project-card-header">
+                        <h2 class="project-card-title">
+                            <a href="{{ primary_url }}" target="_blank" rel="noopener">{{ project.name }}</a>
+                        </h2>
+                        {% if project.url is defined and project.url != "" %}
+                        <a class="project-host" href="{{ project.url }}" target="_blank" rel="noopener">{{ project.url | trim_start(pat="https://") | trim_start(pat="http://") }}</a>
+                        {% endif %}
+                    </div>
+                    <p class="project-detail-description">{{ project.description }}</p>
+                    {% if project.tags is defined and project.tags | length > 0 %}
+                    <ul class="project-card-tags" aria-label="Technologies">
+                        {% for tag in project.tags %}
+                        <li><span class="chip">{{ tag }}</span></li>
+                        {% endfor %}
+                    </ul>
                     {% endif %}
                 </div>
-                <p class="project-card-description">{{ project.description }}</p>
-                {% if project.tags is defined and project.tags | length > 0 %}
-                <ul class="project-card-tags" aria-label="Technologies">
-                    {% for tag in project.tags %}
-                    <li><span class="chip">{{ tag }}</span></li>
-                    {% endfor %}
-                </ul>
-                {% endif %}
-            </div>
-            <footer class="project-card-links">
-                {% if project.url is defined and project.url != "" %}
-                <a href="{{ project.url }}" target="_blank" rel="noopener">
-                    {{ <icon name="external" /> }}
-                    <span>Live Site</span>
-                </a>
-                {% endif %}
-                {% if project.repo is defined and project.repo != "" %}
-                <a href="{{ project.repo }}" target="_blank" rel="noopener">
-                    {{ <icon name="github" /> }}
-                    <span>Source</span>
-                </a>
-                {% endif %}
-                {% if project.post is defined and project.post != "" %}
-                <a class="link-post" href="{{ project.post }}">
-                    <span>Write-up &rarr;</span>
-                </a>
-                {% endif %}
-            </footer>
-        </article>
-        {% endfor %}
+                <footer class="project-detail-links">
+                    {% if project.url is defined and project.url != "" %}
+                    <a role="button" href="{{ project.url }}" target="_blank" rel="noopener">
+                        {{ <icon name="external" /> }}
+                        <span>Live Site</span>
+                    </a>
+                    {% endif %}
+                    {% if project.repo is defined and project.repo != "" %}
+                    <a role="button" class="outline" href="{{ project.repo }}" target="_blank" rel="noopener">
+                        {{ <icon name="github" /> }}
+                        <span>Source</span>
+                    </a>
+                    {% endif %}
+                    {% if project.post is defined and project.post != "" %}
+                    <a class="link-post" href="{{ project.post }}">
+                        <span>Write-up &rarr;</span>
+                    </a>
+                    {% endif %}
+                </footer>
+            </article>
+            {% endfor %}
+        </div>
     </div>
 </section>
 
