@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block main_class %} wide{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <h1>Projects</h1>
+    <p class="lead">Open-source tools, libraries, and side projects built and maintained by <a href="{{ config.extra.blog_url }}/">Brad Westness</a>.</p>
+</header>
+
+<section class="project-grid" aria-label="Personal projects">
+    {% for project in section.extra.projects %}
+    {%- set primary_url = project.url | default(value=project.repo) -%}
+    {%- set img_style = project.image_style | default(value="cover") -%}
+    <article class="project-card">
+        <a class="project-card-image{% if img_style == 'logo' %} is-logo{% elif img_style == 'banner' %} is-banner{% endif %}" href="{{ primary_url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            {% if project.image is defined and project.image != "" %}
+            {%- set img_alt = project.image_alt | default(value=project.name) -%}
+            {{ <responsive_image src={project.image} alt={img_alt} sizes="(min-width: 1200px) 560px, (min-width: 768px) 48vw, calc(100vw - 2rem)" loading="lazy" /> }}
+            {% else %}
+            <span class="placeholder">{{ project.name }}</span>
+            {% endif %}
+        </a>
+        <div class="project-card-body">
+            {% if project.tags is defined and project.tags | length > 0 %}
+            <p class="project-card-tags">
+                {% for tag in project.tags %}
+                <span class="tag">{{ tag }}</span>
+                {% endfor %}
+            </p>
+            {% endif %}
+            <h2 class="project-card-title">
+                <a href="{{ primary_url }}" target="_blank" rel="noopener">{{ project.name }}</a>
+            </h2>
+            <p class="project-card-description">{{ project.description }}</p>
+        </div>
+        <footer class="project-card-links">
+            {% if project.url is defined and project.url != "" %}
+            <a href="{{ project.url }}" target="_blank" rel="noopener">
+                {{ <icon name="external" /> }}
+                <span>Website</span>
+            </a>
+            {% endif %}
+            {% if project.repo is defined and project.repo != "" %}
+            <a href="{{ project.repo }}" target="_blank" rel="noopener">
+                {{ <icon name="github" /> }}
+                <span>GitHub</span>
+            </a>
+            {% endif %}
+            {% if project.post is defined and project.post != "" %}
+            <a href="{{ project.post }}">
+                <span>Read post &rarr;</span>
+            </a>
+            {% endif %}
+        </footer>
+    </article>
+    {% endfor %}
+</section>
+
+<aside class="domain-note" aria-labelledby="about-domain">
+    <h2 id="about-domain">About Westness.cc</h2>
+    <p>
+        <code>westness.cc</code> hosts my <a href="{{ config.extra.blog_url }}/">personal blog</a> and project subdomains, and also serves as a vanity domain for family.
+        If your last name is Westness and you'd like a subdomain (e.g. <code>yourname.westness.cc</code>) or an email address (<code>yourname@westness.cc</code>),
+        just <a href="mailto:brad@westness.cc?subject=Westness.cc%20Request">shoot me an email</a> and I'll hook you up.
+    </p>
+</aside>
+{% endblock %}

@@ -1,0 +1,40 @@
+{%- set seo_title = config.title -%}
+{%- set seo_description = config.description -%}
+{%- set seo_url = current_url | default(value=config.base_url ~ "/") -%}
+{%- set seo_type = "website" -%}
+{%- set seo_image = config.base_url ~ config.extra.logo -%}
+{%- set seo_image_alt = config.extra.default_image_alt -%}
+
+{%- if section is defined -%}
+    {%- if section.title and section.title != "" and current_path != "/" -%}
+        {%- set seo_title = section.title ~ " | " ~ config.title -%}
+    {%- endif -%}
+    {%- if section.description and section.description != "" -%}
+        {%- set seo_description = section.description -%}
+    {%- endif -%}
+    {%- set seo_url = section.permalink -%}
+{%- endif -%}
+
+<title>{{ seo_title }}</title>
+<meta name="description" content="{{ seo_description }}" />
+<meta name="author" content="{{ config.extra.author_name }}" />
+<link rel="canonical" href="{{ seo_url }}" />
+
+<meta property="og:title" content="{{ seo_title }}" />
+<meta property="og:locale" content="{{ config.extra.locale }}" />
+<meta property="og:description" content="{{ seo_description }}" />
+<meta property="og:url" content="{{ seo_url }}" />
+<meta property="og:site_name" content="{{ config.extra.sitename }}" />
+<meta property="og:type" content="{{ seo_type }}" />
+<meta property="og:image" content="{{ seo_image }}" />
+{%- if seo_image_alt != "" %}
+<meta property="og:image:alt" content="{{ seo_image_alt }}" />
+{%- endif %}
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="{{ seo_title }}" />
+<meta name="twitter:description" content="{{ seo_description }}" />
+<meta name="twitter:image" content="{{ seo_image }}" />
+{%- if seo_image_alt != "" %}
+<meta name="twitter:image:alt" content="{{ seo_image_alt }}" />
+{%- endif %}

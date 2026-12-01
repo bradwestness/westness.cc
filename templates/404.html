@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="not-found">
+    <h1>Not Found <span aria-hidden="true">:(</span></h1>
+    <p class="lead">Sorry, but the page you were trying to view does not exist.</p>
+    <p>
+        <a role="button" href="/">Back to Projects</a>
+        <a role="button" class="outline" href="{{ config.extra.blog_url }}/">Visit the blog</a>
+    </p>
+</section>
+{% endblock %}

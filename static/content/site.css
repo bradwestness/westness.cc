@@ -1,0 +1,718 @@
+/*
+ * Site styles layered on top of Pico CSS (content/pico.min.css).
+ *
+ * Matches the Brewers-inspired palette and editorial typography of
+ * brad.westness.cc so navigating between the root projects hub and the
+ * blog feels seamless.
+ */
+
+/* =========================================================================
+   Palette — a nod to the Milwaukee Brewers.
+   Light: the cream home uniforms (cream body, navy lettering, gold trim).
+   Dark:  the navy alternate uniforms (navy body, gold and cream lettering).
+   ========================================================================= */
+
+:root {
+    --brew-navy: #12284b;
+    --brew-navy-deep: #0b1b35;
+    --brew-gold: #ffc52f;
+    --brew-cream: #f4eedc;
+    --brew-royal: #1c4a8f;
+}
+
+:root:not([data-theme="dark"]),
+[data-theme="light"] {
+    --pico-background-color: var(--brew-cream);
+    --pico-color: #1d2a40;
+    --pico-muted-color: #55607a;
+    --pico-muted-border-color: #dcd1b2;
+    --pico-card-background-color: #fbf8ef;
+    --pico-card-sectioning-background-color: #ece4cb;
+    --pico-card-box-shadow: 0 1px 2px rgb(18 40 75 / 0.06), 0 10px 28px -10px rgb(18 40 75 / 0.22);
+
+    --pico-primary: var(--brew-royal);
+    --pico-primary-background: var(--brew-navy);
+    --pico-primary-border: var(--brew-navy);
+    --pico-primary-underline: rgb(28 74 143 / 0.4);
+    --pico-primary-hover: var(--brew-navy);
+    --pico-primary-hover-background: var(--brew-navy-deep);
+    --pico-primary-hover-border: var(--brew-navy-deep);
+    --pico-primary-hover-underline: var(--brew-gold);
+    --pico-primary-focus: rgb(255 197 47 / 0.55);
+    --pico-primary-inverse: var(--brew-cream);
+
+    --pico-h1-color: var(--brew-navy);
+    --pico-h2-color: var(--brew-navy);
+    --pico-h3-color: var(--brew-navy);
+    --pico-h4-color: var(--brew-navy);
+    --pico-h5-color: var(--brew-navy);
+    --pico-h6-color: var(--brew-navy);
+
+    --pico-code-background-color: #ebe2c6;
+    --pico-code-color: #3a3220;
+    --pico-blockquote-border-color: var(--brew-gold);
+    --pico-text-selection-color: rgb(255 197 47 / 0.45);
+
+    --site-accent: var(--brew-gold);
+    --site-accent-text: #8a5d00;
+    --site-stripe-1: var(--brew-navy);
+    --site-stripe-2: var(--brew-gold);
+    --site-tag-bg: var(--brew-navy);
+    --site-tag-fg: var(--brew-cream);
+    --site-tag-hover-bg: var(--brew-gold);
+    --site-tag-hover-fg: var(--brew-navy);
+    --site-placeholder-a: var(--brew-navy);
+    --site-placeholder-b: #1f3d6d;
+    --site-placeholder-fg: var(--brew-gold);
+}
+
+@media only screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --pico-background-color: var(--brew-navy);
+        --pico-color: #ebe5d2;
+        --pico-muted-color: #aeb8cc;
+        --pico-muted-border-color: #2a4470;
+        --pico-card-background-color: #17325b;
+        --pico-card-sectioning-background-color: #0f2241;
+        --pico-card-box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 14px 32px -12px rgb(3 10 24 / 0.7);
+
+        --pico-primary: var(--brew-gold);
+        --pico-primary-background: var(--brew-gold);
+        --pico-primary-border: var(--brew-gold);
+        --pico-primary-underline: rgb(255 197 47 / 0.45);
+        --pico-primary-hover: #ffd766;
+        --pico-primary-hover-background: #ffd766;
+        --pico-primary-hover-border: #ffd766;
+        --pico-primary-hover-underline: #ffd766;
+        --pico-primary-focus: rgb(255 197 47 / 0.35);
+        --pico-primary-inverse: var(--brew-navy);
+
+        --pico-h1-color: var(--brew-cream);
+        --pico-h2-color: var(--brew-cream);
+        --pico-h3-color: var(--brew-cream);
+        --pico-h4-color: var(--brew-cream);
+        --pico-h5-color: var(--brew-cream);
+        --pico-h6-color: var(--brew-cream);
+
+        --pico-code-background-color: #0f2241;
+        --pico-code-color: #ffd766;
+        --pico-blockquote-border-color: var(--brew-gold);
+        --pico-text-selection-color: rgb(255 197 47 / 0.35);
+
+        --site-accent: var(--brew-gold);
+        --site-accent-text: var(--brew-gold);
+        --site-stripe-1: var(--brew-gold);
+        --site-stripe-2: var(--brew-cream);
+        --site-tag-bg: rgb(255 197 47 / 0.14);
+        --site-tag-fg: var(--brew-gold);
+        --site-tag-hover-bg: var(--brew-gold);
+        --site-tag-hover-fg: var(--brew-navy);
+        --site-placeholder-a: var(--brew-navy-deep);
+        --site-placeholder-b: #1c3a68;
+        --site-placeholder-fg: var(--brew-gold);
+    }
+}
+
+[data-theme="dark"] {
+    --pico-background-color: var(--brew-navy);
+    --pico-color: #ebe5d2;
+    --pico-muted-color: #aeb8cc;
+    --pico-muted-border-color: #2a4470;
+    --pico-card-background-color: #17325b;
+    --pico-card-sectioning-background-color: #0f2241;
+    --pico-card-box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 14px 32px -12px rgb(3 10 24 / 0.7);
+
+    --pico-primary: var(--brew-gold);
+    --pico-primary-background: var(--brew-gold);
+    --pico-primary-border: var(--brew-gold);
+    --pico-primary-underline: rgb(255 197 47 / 0.45);
+    --pico-primary-hover: #ffd766;
+    --pico-primary-hover-background: #ffd766;
+    --pico-primary-hover-border: #ffd766;
+    --pico-primary-hover-underline: #ffd766;
+    --pico-primary-focus: rgb(255 197 47 / 0.35);
+    --pico-primary-inverse: var(--brew-navy);
+
+    --pico-h1-color: var(--brew-cream);
+    --pico-h2-color: var(--brew-cream);
+    --pico-h3-color: var(--brew-cream);
+    --pico-h4-color: var(--brew-cream);
+    --pico-h5-color: var(--brew-cream);
+    --pico-h6-color: var(--brew-cream);
+
+    --pico-code-background-color: #0f2241;
+    --pico-code-color: #ffd766;
+    --pico-blockquote-border-color: var(--brew-gold);
+    --pico-text-selection-color: rgb(255 197 47 / 0.35);
+
+    --site-accent: var(--brew-gold);
+    --site-accent-text: var(--brew-gold);
+    --site-stripe-1: var(--brew-gold);
+    --site-stripe-2: var(--brew-cream);
+    --site-tag-bg: rgb(255 197 47 / 0.14);
+    --site-tag-fg: var(--brew-gold);
+    --site-tag-hover-bg: var(--brew-gold);
+    --site-tag-hover-fg: var(--brew-navy);
+    --site-placeholder-a: var(--brew-navy-deep);
+    --site-placeholder-b: #1c3a68;
+    --site-placeholder-fg: var(--brew-gold);
+}
+
+/* =========================================================================
+   Typography & tokens
+   ========================================================================= */
+
+:root {
+    --site-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", P052, "Book Antiqua", Georgia, serif;
+    --site-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --site-narrow: 44rem;
+    --site-wide: 72rem;
+    --site-radius: 1rem;
+    --site-radius-sm: 0.6rem;
+    --site-gutter: clamp(1rem, 4vw, 2rem);
+
+    --pico-font-size: 100%;
+    --pico-line-height: 1.7;
+    --pico-typography-spacing-vertical: 1.35rem;
+    --pico-border-radius: 0.6rem;
+    --pico-font-family-monospace: var(--site-mono);
+}
+
+@media (min-width: 768px) {
+    :root {
+        --pico-font-size: 106.25%;
+    }
+}
+
+@media (min-width: 1280px) {
+    :root {
+        --pico-font-size: 112.5%;
+    }
+}
+
+h1, h2, h3, h4,
+.brand {
+    font-family: var(--site-serif);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+    line-height: 1.1;
+}
+
+h2 {
+    line-height: 1.2;
+}
+
+p, li {
+    text-wrap: pretty;
+}
+
+a {
+    text-underline-offset: 0.2em;
+}
+
+:not(pre) > code {
+    padding: 0.15em 0.4em;
+    border-radius: 0.35em;
+    font-size: 0.875em;
+}
+
+.lead {
+    font-size: 1.15em;
+    color: var(--pico-muted-color);
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0.5rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background: var(--pico-primary-background);
+    color: var(--pico-primary-inverse);
+    border-radius: var(--pico-border-radius);
+}
+
+.skip-link:focus {
+    left: 0.5rem;
+}
+
+/* =========================================================================
+   Layout shell
+   ========================================================================= */
+
+.container {
+    width: 100%;
+    max-width: calc(var(--site-narrow) + 2 * var(--site-gutter));
+    padding-inline: var(--site-gutter);
+    margin-inline: auto;
+}
+
+.container.wide {
+    max-width: calc(var(--site-wide) + 2 * var(--site-gutter));
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+body > main {
+    flex: 1;
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* ---------- Header ---------- */
+
+body > header.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding-block: 0;
+    background: color-mix(in srgb, var(--pico-background-color) 85%, transparent);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    box-shadow: 0 3px 0 var(--site-stripe-1), 0 5px 0 var(--site-stripe-2);
+}
+
+.site-header nav {
+    min-height: 4rem;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+}
+
+.site-header nav ul {
+    flex-wrap: wrap;
+    margin-block: 0;
+}
+
+.site-header nav li {
+    padding-block: 0.5rem;
+}
+
+.site-header nav a {
+    color: var(--pico-color);
+    font-size: 0.925rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.site-header nav a:hover {
+    color: var(--pico-primary);
+}
+
+.site-header nav ul:last-child a[aria-current="page"] {
+    color: var(--pico-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+}
+
+.site-header .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--pico-h1-color);
+    font-size: 1.2rem;
+}
+
+.site-header .brand img {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px var(--site-accent);
+}
+
+.site-header .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--pico-h1-color);
+    box-shadow: none;
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.site-header .theme-toggle:hover,
+.site-header .theme-toggle:focus-visible {
+    color: var(--pico-primary);
+    background: color-mix(in srgb, var(--pico-primary) 12%, transparent);
+}
+
+.theme-toggle .icon-sun {
+    display: none;
+}
+
+.theme-toggle .icon-moon {
+    display: inline-block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+    display: inline-block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+@media only screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .theme-toggle .icon-sun {
+        display: inline-block;
+    }
+
+    :root:not([data-theme]) .theme-toggle .icon-moon {
+        display: none;
+    }
+}
+
+@media (max-width: 479px) {
+    .site-header nav {
+        justify-content: center;
+        padding-block: 0.25rem;
+    }
+
+    .site-header nav li {
+        padding-block: 0.25rem;
+    }
+}
+
+/* ---------- Footer ---------- */
+
+body > footer.site-footer {
+    padding-block: 2rem;
+    border-top: 3px solid var(--site-stripe-1);
+    box-shadow: inset 0 2px 0 var(--site-stripe-2);
+    background: var(--pico-card-sectioning-background-color);
+    color: var(--pico-muted-color);
+    font-size: 0.85rem;
+}
+
+.site-footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.site-footer .social-links,
+.site-footer p {
+    margin: 0;
+}
+
+@media (max-width: 639px) {
+    .site-footer .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .site-footer .social-links {
+        justify-content: center;
+    }
+}
+
+/* ---------- Inline SVG icons ---------- */
+
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+
+.site-header nav a .icon {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.site-header .theme-toggle .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+/* ---------- Social links ---------- */
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+.social-links li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--pico-muted-color);
+    font-size: 0.9em;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    color: var(--pico-primary);
+}
+
+/* ---------- Tags ---------- */
+
+.tag {
+    display: inline-block;
+    padding: 0.2em 0.75em;
+    border-radius: 999px;
+    background: var(--site-tag-bg);
+    color: var(--site-tag-fg);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* =========================================================================
+   Page header & Projects
+   ========================================================================= */
+
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    margin-bottom: 0.5rem;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+article.project-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--site-radius);
+    background: var(--pico-card-background-color);
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+article.project-card:hover,
+article.project-card:focus-within {
+    border-color: color-mix(in srgb, var(--site-accent) 55%, var(--pico-muted-border-color));
+    box-shadow: var(--pico-card-box-shadow);
+    transform: translateY(-3px);
+}
+
+.project-card-image {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--pico-card-sectioning-background-color);
+    text-decoration: none;
+}
+
+.project-card-image picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.project-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.project-card-image.is-logo {
+    padding: 1.75rem;
+    background:
+        radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.08), transparent 45%),
+        linear-gradient(135deg, var(--site-placeholder-a), var(--site-placeholder-b));
+}
+
+.project-card-image.is-logo img {
+    object-fit: contain;
+}
+
+.project-card-image.is-banner {
+    padding: 0.75rem;
+    background: #272e38;
+}
+
+.project-card-image.is-banner img {
+    object-fit: contain;
+}
+
+article.project-card:hover .project-card-image img {
+    transform: scale(1.03);
+}
+
+.project-card-image .placeholder {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: 1.5rem;
+    background:
+        radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.08), transparent 45%),
+        linear-gradient(135deg, var(--site-placeholder-a), var(--site-placeholder-b));
+    color: var(--site-placeholder-fg);
+    font-family: var(--site-serif);
+    font-size: 1.85rem;
+    font-weight: 700;
+    font-style: italic;
+    text-align: center;
+}
+
+.project-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.5rem 1.5rem 1.25rem;
+}
+
+.project-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+}
+
+.project-card-tags .tag {
+    font-family: var(--site-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+
+.project-card-title {
+    margin-bottom: 0.65rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.project-card-title a {
+    color: var(--pico-h2-color);
+    text-decoration: none;
+}
+
+.project-card-title a:hover {
+    color: var(--pico-primary);
+}
+
+.project-card-description {
+    margin-bottom: 0;
+    color: var(--pico-muted-color);
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+article.project-card > footer.project-card-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin: 0;
+    padding: 0.9rem 1.5rem;
+    border-top: 1px solid var(--pico-muted-border-color);
+    background: var(--pico-card-sectioning-background-color);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.project-card-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+}
+
+.project-card-links a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- About Westness.cc domain note ---------- */
+
+.domain-note {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-left: 4px solid var(--site-accent);
+    border-radius: var(--site-radius-sm);
+    background: var(--pico-card-background-color);
+}
+
+.domain-note h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+}
+
+.domain-note p {
+    margin-bottom: 0;
+    color: var(--pico-muted-color);
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+/* ---------- 404 ---------- */
+
+.not-found {
+    padding-block: clamp(2rem, 10vw, 6rem);
+    text-align: center;
+}
+
+.not-found [role="button"] {
+    margin: 0.25rem;
+}
+
+/* =========================================================================
+   Motion & print
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    article.project-card:hover,
+    article.project-card:focus-within {
+        transform: none;
+    }
+}
+
+@media print {
+    .site-header,
+    .site-footer,
+    .skip-link {
+        display: none !important;
+    }
+}
