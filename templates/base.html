@@ -11,9 +11,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#f4eedc" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#12284b" media="(prefers-color-scheme: dark)">
+    <meta name="msapplication-TileColor" content="#0d9488">
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
     <link rel="manifest" href="/site.webmanifest">
 
     <script>
@@ -41,22 +41,21 @@
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
 
-    {%- set nav_path = current_path | default(value="") -%}
     <header class="site-header">
         <nav class="container wide" aria-label="Primary">
             <ul>
                 <li>
-                    <a class="brand" href="/"{% if nav_path == "/" %} aria-current="page"{% endif %}>
-                        <img src="{{ config.extra.logo }}" alt="" width="40" height="40" />
-                        <span>{{ config.extra.sitename }}</span>
+                    <a class="brand" href="/">
+                        <span class="brand-mark" aria-hidden="true"></span>
+                        <span>westness<span class="brand-tld">.cc</span></span>
                     </a>
                 </li>
             </ul>
             <ul>
-                <li><a href="/"{% if nav_path == "/" %} aria-current="page"{% endif %}>Projects</a></li>
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="{{ config.extra.blog_url }}/">Blog</a></li>
                 <li><a href="{{ config.extra.blog_url }}/about/">About</a></li>
-                <li><a href="{{ config.extra.blog_url }}/atom.xml" aria-label="Blog Atom feed" title="Blog Atom feed">{{ <icon name="rss" /> }}</a></li>
+                <li><a href="https://github.com/bradwestness" target="_blank" rel="noopener">GitHub</a></li>
                 <li>
                     <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" title="Switch color theme">
                         {{ <icon name="sun" class="icon-sun" /> }}
@@ -67,7 +66,7 @@
         </nav>
     </header>
 
-    <main id="content" class="container{% block main_class %}{% endblock %}">
+    <main id="content">
         {% block content %}{% endblock %}
     </main>
 

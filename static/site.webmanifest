@@ -1,6 +1,6 @@
 {
-    "name": "",
-    "short_name": "",
+    "name": "Westness.cc",
+    "short_name": "Westness.cc",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",
@@ -13,7 +13,7 @@
             "type": "image/png"
         }
     ],
-    "theme_color": "#12284b",
-    "background_color": "#f4eedc",
+    "theme_color": "#0b1120",
+    "background_color": "#f8fafc",
     "display": "standalone"
 }
