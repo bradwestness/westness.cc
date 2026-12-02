@@ -1,7 +1,17 @@
 +++
 title = "Projects"
-description = "Open-source projects, tools, and side projects by Brad Westness, including Open WebIDE, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
+description = "Open-source projects, tools, and side projects by Brad Westness, including Redstart, Faultline, Open WebIDE, Ferrous, Celly.Json, and OBS HomeRun."
 template = "index.html"
+
+[[extra.projects]]
+name = "Redstart"
+url = "https://redstart.westness.cc"
+repo = "https://github.com/bradwestness/redstart"
+image = "content/images/redstart-logo.png"
+image_alt = "The Redstart logo: a white bird in flight with orange-red tail feathers and radio signal arcs from its beak on a dark navy circle."
+image_style = "logo"
+tags = ["Rust", "Android", "Tailscale"]
+description = "Tailscale-native ACP host bridge and Android Jetpack Compose client powered by Rust and UniFFI for talking to local coding agents from your phone."
 
 [[extra.projects]]
 name = "Faultline"
