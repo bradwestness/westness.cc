@@ -1,7 +1,17 @@
 +++
 title = "Projects"
-description = "Open-source projects, tools, and side projects by Brad Westness, including Open WebIDE, Ferrous, Celly.Json, and OBS HomeRun."
+description = "Open-source projects, tools, and side projects by Brad Westness, including Open WebIDE, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
 template = "index.html"
+
+[[extra.projects]]
+name = "Faultline"
+url = "https://faultline.westness.cc"
+repo = "https://github.com/bradwestness/Faultline"
+image = "content/images/faultline-logo.png"
+image_alt = "The Faultline logo: a flat circular replay clock ring split by a magma-orange seismograph faultline on dark slate."
+image_style = "logo"
+tags = ["C#", ".NET", "DST"]
+description = "Deterministic simulation testing (DST) for .NET — virtual time, seeded task interleaving, in-memory virtual networks, and AsmResolver IL rewriting."
 
 [[extra.projects]]
 name = "Open WebIDE"
