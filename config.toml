@@ -1,6 +1,6 @@
 base_url = "https://westness.cc"
 title = "Westness.cc"
-description = "Open-source projects, tools, and web hub by Brad Westness, including Open WebIDE, Ferrous, Celly.Json, and OBS HomeRun."
+description = "Open-source projects, tools, and web hub by Brad Westness, including Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
 default_language = "en"
 compile_sass = false
 build_search_index = false

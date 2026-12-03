@@ -1,6 +1,6 @@
 +++
 title = "Projects"
-description = "Open-source projects, tools, and side projects by Brad Westness, including Redstart, Faultline, Open WebIDE, Ferrous, Celly.Json, and OBS HomeRun."
+description = "Open-source projects, tools, and side projects by Brad Westness, including Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
 template = "index.html"
 
 [[extra.projects]]
@@ -23,17 +23,6 @@ image_alt = "The Faultline logo: a flat circular replay clock ring split by a ma
 image_style = "logo"
 tags = ["C#", ".NET", "DST"]
 description = "Deterministic simulation testing (DST) for .NET — virtual time, seeded task interleaving, in-memory virtual networks, and AsmResolver IL rewriting."
-
-[[extra.projects]]
-name = "Open WebIDE"
-url = "https://openwebide.westness.cc"
-repo = "https://github.com/openwebide/openwebide"
-post = "https://brad.westness.cc/2026/10/13/introducing-open-webide/"
-image = "content/images/openwebide-logo.png"
-image_alt = "The Open WebIDE logo: a blue house icon containing a terminal prompt on a dark rounded square."
-image_style = "logo"
-tags = ["Rust", "WebAssembly", "PWA"]
-description = "A self-hosted, WebAssembly-based IDE for working with coding agents across desktop and mobile, with an extensible plugin SDK and marketplace."
 
 [[extra.projects]]
 name = "Ferrous"
