@@ -2,8 +2,8 @@
 {%- set seo_description = config.description -%}
 {%- set seo_url = current_url | default(value=config.base_url ~ "/") -%}
 {%- set seo_type = "website" -%}
-{%- set seo_image = config.base_url ~ config.extra.logo -%}
-{%- set seo_image_alt = config.extra.default_image_alt -%}
+{%- set seo_image = config.base_url ~ "/og-image.png" -%}
+{%- set seo_image_alt = "westness.cc — Open-source projects by Brad Westness, including Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun." -%}
 
 {%- if section is defined -%}
     {%- if section.title and section.title != "" and current_path != "/" -%}
@@ -27,14 +27,32 @@
 <meta property="og:site_name" content="{{ config.extra.sitename }}" />
 <meta property="og:type" content="{{ seo_type }}" />
 <meta property="og:image" content="{{ seo_image }}" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 {%- if seo_image_alt != "" %}
 <meta property="og:image:alt" content="{{ seo_image_alt }}" />
 {%- endif %}
 
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{{ seo_title }}" />
 <meta name="twitter:description" content="{{ seo_description }}" />
 <meta name="twitter:image" content="{{ seo_image }}" />
 {%- if seo_image_alt != "" %}
 <meta name="twitter:image:alt" content="{{ seo_image_alt }}" />
 {%- endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ config.extra.sitename | json_encode | safe }},
+  "url": "{{ config.base_url }}/",
+  "description": {{ seo_description | json_encode | safe }},
+  "author": {
+    "@type": "Person",
+    "name": {{ config.extra.author_name | json_encode | safe }},
+    "url": "{{ config.extra.author_url }}",
+    "sameAs": {{ config.extra.social_links | json_encode | safe }}
+  }
+}
+</script>
