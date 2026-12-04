@@ -820,6 +820,7 @@ article.project-detail > footer.project-detail-links {
 .project-detail-links .link-post {
     display: inline-flex;
     align-items: center;
+    gap: 0.35rem;
     padding-inline: 0.35rem;
     font-size: 0.88rem;
     font-weight: 600;

@@ -112,7 +112,8 @@
                     {% endif %}
                     {% if project.post is defined and project.post != "" %}
                     <a class="link-post" href="{{ project.post }}">
-                        <span>Write-up &rarr;</span>
+                        <span>Write-up</span>
+                        {{ <icon name="arrow-right" /> }}
                     </a>
                     {% endif %}
                 </footer>
