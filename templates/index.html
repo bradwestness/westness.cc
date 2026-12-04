@@ -2,14 +2,11 @@
 
 {% block content %}
 <section id="projects" class="projects-section container wide" aria-labelledby="projects-heading">
-    <div class="section-heading">
-        <div>
-            <p class="section-kicker">Brad Westness &middot; Projects</p>
-            <h1 id="projects-heading">Open-Source Projects</h1>
-            <p class="section-subtitle">Developer tools, compiler analyzers, WebAssembly apps, and self-hosted software.</p>
-        </div>
-        <span class="section-count" data-album-counter>01 / 0{{ section.extra.projects | length }}</span>
-    </div>
+    <header class="section-heading">
+        <p class="section-kicker">Brad Westness</p>
+        <h1 id="projects-heading">Open-Source Projects</h1>
+        <p class="section-subtitle">Developer tools, compiler analyzers, and self-hosted software.</p>
+    </header>
 
     <div class="album-showcase" data-album-showcase>
         <div class="album-stage" data-album-stage tabindex="0" role="region" aria-roledescription="carousel" aria-label="Open-source project showcase">
@@ -35,12 +32,26 @@
             </div>
         </div>
 
-        <div class="album-scrubber-bar">
-            <button type="button" class="scrubber-btn" data-album-prev aria-label="Previous project" title="Previous project">
-                {{ <icon name="chevron-left" /> }}
-            </button>
+        <div class="album-controls">
+            <div class="scrubber-labels" role="tablist" aria-label="Projects">
+                {% for project in section.extra.projects %}
+                <button
+                    type="button"
+                    role="tab"
+                    class="scrubber-tab{% if loop.index0 == 0 %} is-active{% endif %}"
+                    data-album-tab="{{ loop.index0 }}"
+                    aria-selected="{% if loop.index0 == 0 %}true{% else %}false{% endif %}"
+                    aria-controls="project-panel-{{ loop.index0 }}">
+                    {{ project.name }}
+                </button>
+                {% endfor %}
+            </div>
 
-            <div class="scrubber-track-wrap">
+            <div class="album-scrubber-bar">
+                <button type="button" class="scrubber-btn" data-album-prev aria-label="Previous project" title="Previous project">
+                    {{ <icon name="chevron-left" /> }}
+                </button>
+
                 <input
                     type="range"
                     class="album-scrubber"
@@ -50,24 +61,11 @@
                     step="0.001"
                     value="0"
                     aria-label="Scrub through projects" />
-                <div class="scrubber-labels" role="tablist" aria-label="Projects">
-                    {% for project in section.extra.projects %}
-                    <button
-                        type="button"
-                        role="tab"
-                        class="scrubber-tab{% if loop.index0 == 0 %} is-active{% endif %}"
-                        data-album-tab="{{ loop.index0 }}"
-                        aria-selected="{% if loop.index0 == 0 %}true{% else %}false{% endif %}"
-                        aria-controls="project-panel-{{ loop.index0 }}">
-                        {{ project.name }}
-                    </button>
-                    {% endfor %}
-                </div>
-            </div>
 
-            <button type="button" class="scrubber-btn" data-album-next aria-label="Next project" title="Next project">
-                {{ <icon name="chevron-right" /> }}
-            </button>
+                <button type="button" class="scrubber-btn" data-album-next aria-label="Next project" title="Next project">
+                    {{ <icon name="chevron-right" /> }}
+                </button>
+            </div>
         </div>
 
         <div class="album-details">
@@ -79,24 +77,28 @@
                 data-album-panel="{{ loop.index0 }}"
                 role="tabpanel"
                 {% if loop.index0 != 0 %}hidden{% endif %}>
-                <div class="project-detail-body">
-                    <div class="project-card-header">
-                        <h2 class="project-card-title">
-                            <a href="{{ primary_url }}" target="_blank" rel="noopener">{{ project.name }}</a>
-                        </h2>
-                        {% if project.url is defined and project.url != "" %}
-                        <a class="project-host" href="{{ project.url }}" target="_blank" rel="noopener">{{ project.url | trim_start(pat="https://") | trim_start(pat="http://") }}</a>
-                        {% endif %}
-                    </div>
-                    <p class="project-detail-description">{{ project.description }}</p>
-                    {% if project.tags is defined and project.tags | length > 0 %}
-                    <ul class="project-card-tags" aria-label="Technologies">
-                        {% for tag in project.tags %}
-                        <li><span class="chip">{{ tag }}</span></li>
-                        {% endfor %}
-                    </ul>
+                <div class="project-meta">
+                    <span class="project-index">0{{ loop.index }} / 0{{ section.extra.projects | length }}</span>
+                    {% if project.url is defined and project.url != "" %}
+                    <span class="meta-sep" aria-hidden="true">/</span>
+                    <a class="project-host" href="{{ project.url }}" target="_blank" rel="noopener">{{ project.url | trim_start(pat="https://") | trim_start(pat="http://") }}</a>
                     {% endif %}
                 </div>
+
+                <h2 class="project-card-title">
+                    <a href="{{ primary_url }}" target="_blank" rel="noopener">{{ project.name }}</a>
+                </h2>
+
+                <p class="project-detail-description">{{ project.description }}</p>
+
+                {% if project.tags is defined and project.tags | length > 0 %}
+                <ul class="project-card-tags" aria-label="Technologies">
+                    {% for tag in project.tags %}
+                    <li>{{ tag }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
                 <footer class="project-detail-links">
                     {% if project.url is defined and project.url != "" %}
                     <a role="button" href="{{ project.url }}" target="_blank" rel="noopener">
@@ -112,7 +114,7 @@
                     {% endif %}
                     {% if project.post is defined and project.post != "" %}
                     <a class="link-post" href="{{ project.post }}">
-                        <span>Write-up</span>
+                        <span>Read write-up</span>
                         {{ <icon name="arrow-right" /> }}
                     </a>
                     {% endif %}

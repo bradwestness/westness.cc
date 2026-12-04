@@ -152,9 +152,9 @@
     };
 
     var render = function (pos) {
-        var coverWidth = items[0] ? items[0].offsetWidth : 240;
-        var primaryStep = coverWidth * 0.86;
-        var secondaryStep = coverWidth * 0.5;
+        var coverWidth = items[0] ? items[0].offsetWidth : 220;
+        var primaryStep = coverWidth * 0.94;
+        var secondaryStep = coverWidth * 0.56;
 
         items.forEach(function (item, i) {
             var delta = i - pos;
@@ -162,10 +162,10 @@
             var sign = delta < 0 ? -1 : delta > 0 ? 1 : 0;
 
             var tx = sign * (Math.min(absDelta, 1) * primaryStep + Math.max(absDelta - 1, 0) * secondaryStep);
-            var tz = -Math.min(absDelta, 3) * 115;
-            var rotY = -sign * Math.min(absDelta, 1.15) * 38;
+            var tz = -Math.min(absDelta, 3) * 105;
+            var rotY = -sign * Math.min(absDelta, 1.15) * 32;
             var scale = 1 - Math.min(absDelta, 2.5) * 0.13;
-            var opacity = clamp(1 - Math.max(absDelta - 0.35, 0) * 0.3, 0, 1);
+            var opacity = clamp(1 - Math.max(absDelta - 0.35, 0) * 0.34, 0, 1);
             var zIndex = Math.round(100 - absDelta * 10);
 
             item.style.transform =
