@@ -13,12 +13,18 @@
             <div class="album-track" data-album-track>
                 {% for project in section.extra.projects %}
                 {%- set img_style = project.image_style | default(value="cover") -%}
-                <button
-                    type="button"
+                {%- set primary_url = project.url | default(value=project.repo) -%}
+                <a
                     class="album-cover{% if img_style == 'logo' %} is-logo{% elif img_style == 'banner' %} is-banner{% endif %}{% if loop.index0 == 0 %} is-active{% endif %}"
+                    href="{{ primary_url }}"
+                    target="_blank"
+                    rel="noopener"
+                    draggable="false"
                     data-album-item="{{ loop.index0 }}"
-                    aria-label="Select {{ project.name }}"
-                    aria-pressed="{% if loop.index0 == 0 %}true{% else %}false{% endif %}">
+                    data-album-name="{{ project.name }}"
+                    aria-label="{% if loop.index0 == 0 %}Open {{ project.name }}{% else %}Select {{ project.name }}{% endif %}"
+                    title="{% if loop.index0 == 0 %}Open {{ project.name }}{% else %}Select {{ project.name }}{% endif %}"
+                    {% if loop.index0 == 0 %}aria-current="true"{% endif %}>
                     <span class="album-art">
                         {% if project.image is defined and project.image != "" %}
                         {%- set img_alt = project.image_alt | default(value=project.name) -%}
@@ -27,7 +33,7 @@
                         <span class="placeholder">{{ project.name }}</span>
                         {% endif %}
                     </span>
-                </button>
+                </a>
                 {% endfor %}
             </div>
         </div>

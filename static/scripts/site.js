@@ -134,8 +134,18 @@
 
         items.forEach(function (item, i) {
             var isCurrent = i === idx;
+            var name = item.getAttribute("data-album-name") || "";
             item.classList.toggle("is-active", isCurrent);
-            item.setAttribute("aria-pressed", String(isCurrent));
+            if (isCurrent) {
+                item.setAttribute("aria-current", "true");
+            } else {
+                item.removeAttribute("aria-current");
+            }
+            if (name) {
+                var label = (isCurrent ? "Open " : "Select ") + name;
+                item.setAttribute("aria-label", label);
+                item.setAttribute("title", label);
+            }
         });
 
         tabs.forEach(function (tab, i) {
@@ -234,11 +244,15 @@
     };
 
     items.forEach(function (item, idx) {
-        item.addEventListener("click", function () {
+        item.addEventListener("click", function (e) {
             if (dragMoved) {
+                e.preventDefault();
                 return;
             }
-            animateTo(idx);
+            if (idx !== activeIndex || Math.abs(currentPos - idx) >= 0.15) {
+                e.preventDefault();
+                animateTo(idx);
+            }
         });
     });
 

@@ -390,10 +390,11 @@ body > header.site-header {
     transform-style: preserve-3d;
 }
 
-button.album-cover {
+a.album-cover {
     position: absolute;
     top: 50%;
     left: 50%;
+    display: block;
     width: clamp(11.25rem, 18vw, 14rem);
     height: clamp(11.25rem, 18vw, 14rem);
     margin: 0;
@@ -402,6 +403,7 @@ button.album-cover {
     border-radius: 1.45rem;
     background: var(--pf-cover-bg);
     box-shadow: var(--pf-cover-shadow);
+    text-decoration: none;
     overflow: hidden;
     cursor: pointer;
     transform-origin: center center;
@@ -410,14 +412,18 @@ button.album-cover {
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-button.album-cover:focus-visible {
+a.album-cover:focus-visible {
     outline: 2px solid var(--pf-ink);
     outline-offset: 4px;
 }
 
-button.album-cover.is-active {
+a.album-cover.is-active {
     border-color: var(--pf-hairline-strong);
     box-shadow: var(--pf-cover-shadow-active);
+}
+
+a.album-cover.is-active:hover {
+    border-color: var(--pf-ink);
 }
 
 .album-art {
