@@ -348,7 +348,7 @@ body > header.site-header {
    ========================================================================= */
 
 .projects-section {
-    padding-block: clamp(2.25rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 2.5rem);
+    padding-block: clamp(2.25rem, 5vw, 3.5rem) clamp(2.5rem, 6vw, 4.5rem);
     scroll-margin-top: 4.5rem;
 }
 
@@ -841,52 +841,6 @@ article.project-detail > footer.project-detail-links {
     .scrubber-labels {
         justify-content: center;
     }
-}
-
-/* =========================================================================
-   Family domain banner
-   ========================================================================= */
-
-.domain-section {
-    padding-block: 1rem clamp(2.5rem, 6vw, 4.5rem);
-}
-
-.domain-banner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem 2rem;
-    padding: clamp(1.35rem, 3vw, 2rem);
-    border: 1px solid var(--pico-muted-border-color);
-    border-radius: var(--pf-radius);
-    background: var(--pico-card-background-color);
-}
-
-.domain-banner-copy {
-    max-width: 56ch;
-}
-
-.domain-banner h2 {
-    margin-bottom: 0.45rem;
-    font-size: 1.35rem;
-}
-
-.domain-banner p:last-child {
-    margin-bottom: 0;
-    color: var(--pico-muted-color);
-    font-size: 0.94rem;
-}
-
-.domain-banner-action [role="button"] {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin: 0;
-    font-size: 0.9rem;
-    font-weight: 600;
-    white-space: nowrap;
-    text-decoration: none;
 }
 
 /* =========================================================================
