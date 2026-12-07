@@ -1,7 +1,17 @@
 +++
 title = "Projects"
-description = "Open-source projects, tools, and side projects by Brad Westness, including Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
+description = "Open-source projects, tools, and side projects by Brad Westness, including StrataDB, Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
 template = "index.html"
+
+[[extra.projects]]
+name = "StrataDB"
+url = "https://stratadb.westness.cc"
+repo = "https://github.com/bradwestness/stratadb"
+image = "content/images/stratadb-logo.png"
+image_alt = "The StrataDB logo: a geometric snow-capped mountain layered with orange and sky-blue strata on deep navy."
+image_style = "logo"
+tags = ["Rust", "Database", "Object Storage"]
+description = "Cloud-agnostic, horizontally scaling hierarchical-key document database built on pluggable object storage — whose per-partition commit log is also its change feed."
 
 [[extra.projects]]
 name = "Redstart"
