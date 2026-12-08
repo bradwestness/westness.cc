@@ -1,5 +1,11 @@
 {% extends "base.html" %}
 
+{% block seo %}
+<title>Page Not Found — {{ config.title }}</title>
+<meta name="description" content="The page you were looking for on {{ config.extra.sitename }} could not be found." />
+<meta name="robots" content="noindex" />
+{% endblock %}
+
 {% block content %}
 <section class="container not-found">
     <h1>Not Found <span aria-hidden="true">:(</span></h1>

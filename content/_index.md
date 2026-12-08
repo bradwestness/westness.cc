@@ -1,6 +1,6 @@
 +++
 title = "Projects"
-description = "Open-source projects, tools, and side projects by Brad Westness, including StrataDB, Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
+description = "Open-source Rust and .NET projects by Brad Westness — StrataDB, Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
 template = "index.html"
 
 [[extra.projects]]

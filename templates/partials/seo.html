@@ -1,13 +1,16 @@
 {%- set seo_title = config.title -%}
+{%- if config.extra.tagline is defined and config.extra.tagline != "" -%}
+    {%- set seo_title = config.title ~ " — " ~ config.extra.tagline -%}
+{%- endif -%}
 {%- set seo_description = config.description -%}
 {%- set seo_url = current_url | default(value=config.base_url ~ "/") -%}
 {%- set seo_type = "website" -%}
 {%- set seo_image = config.base_url ~ "/og-image.png" -%}
-{%- set seo_image_alt = "westness.cc — Open-source projects by Brad Westness, including StrataDB, Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun." -%}
+{%- set seo_image_alt = "westness.cc — Open-source Rust and .NET projects by Brad Westness, including StrataDB, Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun." -%}
 
 {%- if section is defined -%}
     {%- if section.title and section.title != "" and current_path != "/" -%}
-        {%- set seo_title = section.title ~ " | " ~ config.title -%}
+        {%- set seo_title = section.title ~ " — " ~ config.title -%}
     {%- endif -%}
     {%- if section.description and section.description != "" -%}
         {%- set seo_description = section.description -%}
@@ -44,15 +47,65 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": {{ config.extra.sitename | json_encode | safe }},
-  "url": "{{ config.base_url }}/",
-  "description": {{ seo_description | json_encode | safe }},
-  "author": {
-    "@type": "Person",
-    "name": {{ config.extra.author_name | json_encode | safe }},
-    "url": "{{ config.extra.author_url }}",
-    "sameAs": {{ config.extra.social_links | json_encode | safe }}
-  }
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ config.base_url }}/#person",
+      "name": {{ config.extra.author_name | json_encode | safe }},
+      "url": "{{ config.extra.author_url }}",
+      "sameAs": {{ config.extra.social_links | json_encode | safe }}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ config.base_url }}/#website",
+      "name": {{ config.extra.sitename | json_encode | safe }},
+      "alternateName": {{ config.extra.author_name | json_encode | safe }},
+      "url": "{{ config.base_url }}/",
+      "inLanguage": "en-US",
+      "description": {{ seo_description | json_encode | safe }},
+      "author": { "@id": "{{ config.base_url }}/#person" }
+    }
+    {%- if section is defined and section.extra.projects is defined and section.extra.projects | length > 0 %},
+    {
+      "@type": "CollectionPage",
+      "@id": "{{ seo_url }}#webpage",
+      "url": "{{ seo_url }}",
+      "name": {{ seo_title | json_encode | safe }},
+      "description": {{ seo_description | json_encode | safe }},
+      "inLanguage": "en-US",
+      "isPartOf": { "@id": "{{ config.base_url }}/#website" },
+      "about": { "@id": "{{ config.base_url }}/#person" },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "{{ seo_image }}",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "name": "Open-Source Projects",
+        "numberOfItems": {{ section.extra.projects | length }},
+        "itemListElement": [
+          {%- for project in section.extra.projects %}
+          {%- set primary_url = project.url | default(value=project.repo) %}
+          {
+            "@type": "ListItem",
+            "position": {{ loop.index }},
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": {{ project.name | json_encode | safe }},
+              "description": {{ project.description | json_encode | safe }},
+              "url": {{ primary_url | json_encode | safe }}{% if project.repo is defined and project.repo != "" %},
+              "codeRepository": {{ project.repo | json_encode | safe }}{% endif %}{% if project.tags is defined and project.tags | length > 0 %},
+              "keywords": {{ project.tags | join(sep=", ") | json_encode | safe }}{% endif %},
+              "author": { "@id": "{{ config.base_url }}/#person" }
+            }
+          }{% if not loop.last %},{% endif %}
+          {%- endfor %}
+        ]
+      }
+    }
+    {%- endif %}
+  ]
 }
 </script>

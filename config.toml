@@ -1,6 +1,6 @@
 base_url = "https://westness.cc"
-title = "Westness.cc"
-description = "Open-source projects, tools, and web hub by Brad Westness, including StrataDB, Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
+title = "westness.cc"
+description = "Open-source Rust and .NET projects by Brad Westness — StrataDB, Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
 default_language = "en"
 compile_sass = false
 build_search_index = false
@@ -11,9 +11,8 @@ smart_punctuation = false
 external_links_target_blank = false
 
 [extra]
-sitename = "Westness.cc"
-logo = "/content/images/caricature.jpg"
-default_image_alt = "A caricature of Brad Westness wearing glasses and smiling."
+sitename = "westness.cc"
+tagline = "Open-Source Projects by Brad Westness"
 locale = "en_US"
 author_name = "Brad Westness"
 author_url = "https://brad.westness.cc/about/"
@@ -22,4 +21,5 @@ copyright = "Brad Westness"
 social_links = [
     "https://github.com/bradwestness",
     "https://bsky.app/profile/brad.westness.cc",
+    "https://infosec.exchange/@bradwestness",
 ]

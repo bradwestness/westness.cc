@@ -5,12 +5,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    {% include "partials/seo.html" %}
+    {% block seo %}{% include "partials/seo.html" %}{% endblock %}
     <meta name="copyright" content="{{ config.extra.copyright }}" />
 
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#18181b">
     <meta name="msapplication-TileColor" content="#18181b">
     <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
@@ -43,24 +46,23 @@
 
     <header class="site-header">
         <nav class="container wide" aria-label="Primary">
-            <ul>
-                <li>
-                    <a class="brand" href="/">
-                        <span>westness<span class="brand-tld">.cc</span></span>
-                    </a>
-                </li>
-            </ul>
-            <ul>
-                <li><a href="{{ config.extra.blog_url }}/">Blog</a></li>
-                <li><a href="{{ config.extra.blog_url }}/about/">About</a></li>
-                <li><a href="https://github.com/bradwestness" target="_blank" rel="noopener">GitHub</a></li>
-                <li>
-                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" title="Switch color theme">
-                        {{ <icon name="sun" class="icon-sun" /> }}
-                        {{ <icon name="moon" class="icon-moon" /> }}
-                    </button>
-                </li>
-            </ul>
+            <a class="brand-badge" href="/" aria-label="westness.cc home">
+                {{ <icon name="brand-mark" class="brand-mark" /> }}
+            </a>
+            <a class="brand" href="/">
+                <span>westness<span class="brand-tld">.cc</span></span>
+            </a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="{{ config.extra.blog_url }}/">Blog</a></li>
+                    <li><a href="{{ config.extra.blog_url }}/about/">About</a></li>
+                    <li><a href="https://github.com/bradwestness" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+                <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" title="Switch color theme">
+                    {{ <icon name="sun" class="icon-sun" /> }}
+                    {{ <icon name="moon" class="icon-moon" /> }}
+                </button>
+            </div>
         </nav>
     </header>
 

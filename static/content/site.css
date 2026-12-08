@@ -236,19 +236,33 @@ body > header.site-header {
 }
 
 .site-header nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
     min-height: 3.75rem;
-    flex-wrap: wrap;
-    column-gap: 1.25rem;
+    column-gap: 1rem;
 }
 
-.site-header nav ul {
+.site-header .nav-right {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.site-header nav ul.nav-links {
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
-    margin-block: 0;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
 }
 
-.site-header nav li {
-    padding-block: 0.4rem;
+.site-header nav ul.nav-links li {
+    margin: 0;
+    padding: 0.35rem 0;
 }
 
 .site-header nav a {
@@ -263,12 +277,40 @@ body > header.site-header {
     color: var(--pf-ink);
 }
 
+.site-header .brand-badge {
+    grid-column: 1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+
 .site-header .brand {
+    grid-column: 2;
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
     color: var(--pf-ink);
     font-family: var(--pf-mono);
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     font-weight: 600;
     letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.site-header .brand-mark {
+    width: 1.7rem;
+    height: 1.7rem;
+    display: block;
+    border-radius: 0.4rem;
+    box-shadow: 0 1px 2px rgb(9 9 11 / 0.16);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.site-header .brand-badge:hover .brand-mark,
+.site-header .brand-badge:focus-visible .brand-mark {
+    transform: translateY(-0.5px) scale(1.04);
+    box-shadow: 0 3px 10px rgb(9 9 11 / 0.24);
 }
 
 .site-header .brand-tld {
@@ -881,6 +923,39 @@ body > footer.site-footer {
 }
 
 @media (max-width: 639px) {
+    .site-header nav {
+        min-height: 0;
+        padding-block: 0.65rem 0.45rem;
+        row-gap: 0.25rem;
+    }
+
+    .site-header .nav-right {
+        display: contents;
+    }
+
+    .site-header .brand-badge {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .site-header .brand {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .site-header .theme-toggle {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+    .site-header nav ul.nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        gap: 1.35rem;
+    }
+
     .scrubber-labels {
         gap: 0.25rem 0.9rem;
     }

@@ -1,4 +1,4 @@
-# Westness.cc
+# westness.cc
 
 Source for [westness.cc](https://westness.cc) — Brad Westness's projects landing page and root domain hub, built with [Zola](https://www.getzola.org/) and [Pico CSS](https://picocss.com/) and deployed to GitHub Pages via GitHub Actions.
 
