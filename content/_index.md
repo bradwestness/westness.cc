@@ -1,7 +1,17 @@
 +++
 title = "Projects"
-description = "Open-source Rust and .NET projects by Brad Westness — StrataDB, Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
+description = "Open-source Rust and .NET projects by Brad Westness — folio-mcp, StrataDB, Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
 template = "index.html"
+
+[[extra.projects]]
+name = "folio-mcp"
+url = "https://folio-mcp.westness.cc"
+repo = "https://github.com/bradwestness/folio-mcp"
+image = "content/images/folio-mcp-logo.png"
+image_alt = "The folio-mcp logo: a BeOS-style isometric golden-orange open portfolio holding a white envelope, red-headed calendar sheet, and colorful stepped index tabs."
+image_style = "logo"
+tags = ["Rust", "MCP", "IMAP / CalDAV"]
+description = "Cross-platform, token-blind, read-only-by-default MCP server bridging GNOME Online Accounts, OS keyrings, IMAP, CalDAV, CardDAV, and Tasks for AI agents."
 
 [[extra.projects]]
 name = "StrataDB"
