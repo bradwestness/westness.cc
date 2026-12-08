@@ -58,6 +58,7 @@ description = "Rust-grade compile-time safety, zero-allocation primitives, sourc
 
 [[extra.projects]]
 name = "Celly.Json"
+url = "https://celly-json.westness.cc"
 repo = "https://github.com/bradwestness/Celly.Json"
 post = "https://brad.westness.cc/2026/11/29/introducing-celly-json/"
 image = "content/images/celly-json-logo.png"
