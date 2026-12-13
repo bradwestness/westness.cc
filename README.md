@@ -23,7 +23,9 @@ zola check --skip-external-links
 
 ## Managing Projects
 
-Projects are defined as `[[extra.projects]]` entries in `content/_index.md`:
+Projects are defined as `[[extra.projects]]` entries in `content/_index.md`.
+
+> **Ordering convention:** Keep `[[extra.projects]]` entries (as well as the project list in `content/_index.md` and `config.toml` descriptions) sorted **alphabetically (case-insensitive)** by `name`.
 
 ```toml
 [[extra.projects]]

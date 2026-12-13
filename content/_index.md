@@ -1,38 +1,20 @@
 +++
 title = "Projects"
-description = "Open-source Rust and .NET projects by Brad Westness — folio-mcp, StrataDB, Redstart, Faultline, Ferrous, Celly.Json, and OBS HomeRun."
+description = "Open-source Rust and .NET projects by Brad Westness — Celly.Json, Faultline, Ferrous, folio-mcp, OBS HomeRun, Redstart, and StrataDB."
 template = "index.html"
 
-[[extra.projects]]
-name = "folio-mcp"
-url = "https://folio-mcp.westness.cc"
-repo = "https://github.com/bradwestness/folio-mcp"
-image = "content/images/folio-mcp-logo.png"
-image_alt = "The folio-mcp logo: a BeOS-style isometric golden-orange open portfolio holding a white envelope, red-headed calendar sheet, and colorful stepped index tabs."
-image_style = "logo"
-tags = ["Rust", "MCP", "IMAP / CalDAV"]
-description = "Cross-platform, token-blind, read-only-by-default MCP server bridging GNOME Online Accounts, OS keyrings, IMAP, CalDAV, CardDAV, and Tasks for AI agents."
+# Keep [[extra.projects]] entries (and the description list above) sorted alphabetically (case-insensitive) by name.
 
 [[extra.projects]]
-name = "StrataDB"
-url = "https://stratadb.westness.cc"
-repo = "https://github.com/bradwestness/stratadb"
-image = "content/images/stratadb-logo.png"
-image_alt = "The StrataDB logo: a geometric snow-capped mountain layered with orange and sky-blue strata on deep navy."
+name = "Celly.Json"
+url = "https://celly-json.westness.cc"
+repo = "https://github.com/bradwestness/Celly.Json"
+post = "https://brad.westness.cc/2026/11/29/introducing-celly-json/"
+image = "content/images/celly-json-logo.png"
+image_alt = "The Celly.Json logo: cream JSON curly braces framing three interlocking rings in periwinkle, plum, and gold."
 image_style = "logo"
-tags = ["Rust", "Database", "Object Storage"]
-description = "Cloud-agnostic, horizontally scaling hierarchical-key document database built on pluggable object storage — whose per-partition commit log is also its change feed."
-
-[[extra.projects]]
-name = "Redstart"
-url = "https://redstart.westness.cc"
-repo = "https://github.com/bradwestness/redstart"
-post = "https://brad.westness.cc/2026/12/04/introducing-redstart/"
-image = "content/images/redstart-logo.png"
-image_alt = "The Redstart logo: a minimalist white soaring bird with a flame-orange forked tail on a deep midnight-navy circle."
-image_style = "logo"
-tags = ["Rust", "Android", "Tailscale"]
-description = "Tailscale-native ACP host bridge and Android Jetpack Compose client powered by Rust and UniFFI for talking to local coding agents from your phone."
+tags = ["C#", ".NET", "CEL"]
+description = "High-performance, minimal-allocation System.Text.Json adapter, JSON Schema static type checker, EF Core LINQ translator, and query generator for CEL in .NET."
 
 [[extra.projects]]
 name = "Faultline"
@@ -57,15 +39,14 @@ tags = ["C#", ".NET", "Roslyn"]
 description = "Rust-grade compile-time safety, zero-allocation primitives, source generators, and Clippy-style Roslyn analyzers for .NET 10 & .NET 11 / C# 15."
 
 [[extra.projects]]
-name = "Celly.Json"
-url = "https://celly-json.westness.cc"
-repo = "https://github.com/bradwestness/Celly.Json"
-post = "https://brad.westness.cc/2026/11/29/introducing-celly-json/"
-image = "content/images/celly-json-logo.png"
-image_alt = "The Celly.Json logo: cream JSON curly braces framing three interlocking rings in periwinkle, plum, and gold."
+name = "folio-mcp"
+url = "https://folio-mcp.westness.cc"
+repo = "https://github.com/bradwestness/folio-mcp"
+image = "content/images/folio-mcp-logo.png"
+image_alt = "The folio-mcp logo: a BeOS-style isometric golden-orange open portfolio holding a white envelope, red-headed calendar sheet, and colorful stepped index tabs."
 image_style = "logo"
-tags = ["C#", ".NET", "CEL"]
-description = "High-performance, minimal-allocation System.Text.Json adapter, JSON Schema static type checker, EF Core LINQ translator, and query generator for CEL in .NET."
+tags = ["Rust", "MCP", "IMAP / CalDAV"]
+description = "Cross-platform, token-blind, read-only-by-default MCP server bridging GNOME Online Accounts, OS keyrings, IMAP, CalDAV, CardDAV, and Tasks for AI agents."
 
 [[extra.projects]]
 name = "OBS HomeRun"
@@ -77,4 +58,25 @@ image_alt = "Retro teal-and-cream rabbit-ears CRT television with broadcast wave
 image_style = "logo"
 tags = ["Rust", "Tokio", "Axum"]
 description = "Turns an OBS Studio stream into a virtual HDTV tuner (UPnP/DLNA) for Smart TVs, packaged with MediaMTX in a multi-arch container image."
+
+[[extra.projects]]
+name = "Redstart"
+url = "https://redstart.westness.cc"
+repo = "https://github.com/bradwestness/redstart"
+post = "https://brad.westness.cc/2026/12/04/introducing-redstart/"
+image = "content/images/redstart-logo.png"
+image_alt = "The Redstart logo: a minimalist white soaring bird with a flame-orange forked tail on a deep midnight-navy circle."
+image_style = "logo"
+tags = ["Rust", "Android", "Tailscale"]
+description = "Tailscale-native ACP host bridge and Android Jetpack Compose client powered by Rust and UniFFI for talking to local coding agents from your phone."
+
+[[extra.projects]]
+name = "StrataDB"
+url = "https://stratadb.westness.cc"
+repo = "https://github.com/bradwestness/stratadb"
+image = "content/images/stratadb-logo.png"
+image_alt = "The StrataDB logo: a geometric snow-capped mountain layered with orange and sky-blue strata on deep navy."
+image_style = "logo"
+tags = ["Rust", "Database", "Object Storage"]
+description = "Cloud-agnostic, horizontally scaling hierarchical-key document database built on pluggable object storage — whose per-partition commit log is also its change feed."
 +++
