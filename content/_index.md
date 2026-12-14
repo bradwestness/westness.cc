@@ -1,6 +1,6 @@
 +++
 title = "Projects"
-description = "Open-source Rust and .NET projects by Brad Westness — Celly.Json, Faultline, Ferrous, folio-mcp, OBS HomeRun, Redstart, and StrataDB."
+description = "Open-source Rust and .NET projects by Brad Westness — Celly.Json, Faultline, Ferrous, folio-mcp, OBS HomeRun, Redstart, StrataDB, and Terrane."
 template = "index.html"
 
 # Keep [[extra.projects]] entries (and the description list above) sorted alphabetically (case-insensitive) by name.
@@ -79,4 +79,14 @@ image_alt = "The StrataDB logo: a geometric snow-capped mountain layered with or
 image_style = "logo"
 tags = ["Rust", "Database", "Object Storage"]
 description = "Cloud-agnostic, horizontally scaling hierarchical-key document database built on pluggable object storage — whose per-partition commit log is also its change feed."
+
+[[extra.projects]]
+name = "Terrane"
+url = "https://terrane.westness.cc"
+repo = "https://github.com/bradwestness/terrane"
+image = "content/images/terrane-logo.png"
+image_alt = "The Terrane logo: an interlocking isometric hexagon with an emerald-to-teal upper T-plate, a sapphire-to-indigo lower plate, and a glowing gold-to-orange stepped fault seam on deep midnight navy."
+image_style = "logo"
+tags = ["Rust", "WebAssembly", "Z3"]
+description = "Agent-first, SMT-verified systems programming language with Executable Markdown specs, monotonic capability policies, and direct WebAssembly & Cranelift AOT compilation."
 +++
