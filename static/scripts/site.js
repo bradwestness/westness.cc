@@ -157,7 +157,12 @@
         panels.forEach(function (panel, i) {
             var isCurrent = i === idx;
             panel.classList.toggle("is-active", isCurrent);
-            panel.hidden = !isCurrent;
+            panel.inert = !isCurrent;
+            if (isCurrent) {
+                panel.removeAttribute("aria-hidden");
+            } else {
+                panel.setAttribute("aria-hidden", "true");
+            }
         });
     };
 

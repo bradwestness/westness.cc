@@ -542,6 +542,9 @@ a.album-cover.is-active:hover {
 
 button.scrubber-tab {
     position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
     width: auto;
     margin: 0;
     padding: 0.25rem 0.1rem 0.4rem;
@@ -556,6 +559,16 @@ button.scrubber-tab {
     line-height: 1.3;
     cursor: pointer;
     transition: color 0.16s ease;
+}
+
+button.scrubber-tab::before {
+    content: attr(data-label);
+    height: 0;
+    font-weight: 600;
+    visibility: hidden;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
 }
 
 button.scrubber-tab::after {
@@ -695,6 +708,7 @@ input[type="range"].album-scrubber::-moz-range-thumb {
    ========================================================================= */
 
 .album-details {
+    display: grid;
     width: 100%;
     max-width: 40rem;
     padding-top: clamp(1.15rem, 2.2vw, 1.6rem);
@@ -702,6 +716,7 @@ input[type="range"].album-scrubber::-moz-range-thumb {
 }
 
 article.project-detail {
+    grid-area: 1 / 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -714,8 +729,14 @@ article.project-detail {
     box-shadow: none;
 }
 
-article.project-detail[hidden] {
-    display: none;
+article.project-detail.is-active {
+    z-index: 1;
+}
+
+article.project-detail:not(.is-active) {
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
 }
 
 .project-meta {
@@ -1007,7 +1028,8 @@ body > footer.site-footer {
 @media print {
     .site-header,
     .site-footer,
-    .skip-link {
+    .skip-link,
+    article.project-detail:not(.is-active) {
         display: none !important;
     }
 }
