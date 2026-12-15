@@ -46,6 +46,7 @@
                     role="tab"
                     class="scrubber-tab{% if loop.index0 == 0 %} is-active{% endif %}"
                     data-album-tab="{{ loop.index0 }}"
+                    data-label="{{ project.name }}"
                     aria-selected="{% if loop.index0 == 0 %}true{% else %}false{% endif %}"
                     aria-controls="project-panel-{{ loop.index0 }}">
                     {{ project.name }}
@@ -82,7 +83,7 @@
                 class="project-detail{% if loop.index0 == 0 %} is-active{% endif %}"
                 data-album-panel="{{ loop.index0 }}"
                 role="tabpanel"
-                {% if loop.index0 != 0 %}hidden{% endif %}>
+                {% if loop.index0 != 0 %}aria-hidden="true" inert{% endif %}>
                 <div class="project-meta">
                     <span class="project-index">0{{ loop.index }} / 0{{ section.extra.projects | length }}</span>
                     {% if project.url is defined and project.url != "" %}
