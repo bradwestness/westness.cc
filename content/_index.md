@@ -1,6 +1,6 @@
 +++
 title = "Projects"
-description = "Open-source Rust and .NET projects by Brad Westness — Celly.Json, Faultline, Ferrous, folio-mcp, OBS HomeRun, Redstart, StrataDB, and Terrane."
+description = "Open-source Rust and .NET projects by Brad Westness — Celly.Json, Faultline, Ferrous, Floorplan, folio-mcp, OBS HomeRun, Redstart, StrataDB, and Terrane."
 template = "index.html"
 
 # Keep [[extra.projects]] entries (and the description list above) sorted alphabetically (case-insensitive) by name.
@@ -37,6 +37,16 @@ image_alt = "The Ferrous project logo."
 image_style = "logo"
 tags = ["C#", ".NET", "Roslyn"]
 description = "Rust-grade compile-time safety, zero-allocation primitives, source generators, and Clippy-style Roslyn analyzers for .NET 10 & .NET 11 / C# 15."
+
+[[extra.projects]]
+name = "Floorplan"
+url = "https://floorplan.westness.cc"
+repo = "https://github.com/bradwestness/Floorplan"
+image = "content/images/floorplan-logo.png"
+image_alt = "The Floorplan logo: architectural white exterior walls, electric-cyan interior partitions, and quarter-circle door swings forming an FP monogram on a deep blueprint-navy grid."
+image_style = "logo"
+tags = ["C#", ".NET", "Z3"]
+description = "Agent-first Executable Markdown (*.cs.md) specifications, Roslyn 3-tier boundary analyzers, and Z3 formal verification for everyday .NET & C# apps."
 
 [[extra.projects]]
 name = "folio-mcp"
