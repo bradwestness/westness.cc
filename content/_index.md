@@ -1,6 +1,6 @@
 +++
 title = "Projects"
-description = "Open-source Rust and .NET projects by Brad Westness — Celly.Json, Faultline, Ferrous, Floorplan, folio-mcp, OBS HomeRun, Redstart, StrataDB, and Terrane."
+description = "Open-source Rust and .NET projects by Brad Westness — Celly.Json, Faultline, Ferrous, Floorplan, folio-mcp, OBS HomeRun, Redstart, StrataDB, Terrane, and VerifiedMark."
 template = "index.html"
 
 # Keep [[extra.projects]] entries (and the description list above) sorted alphabetically (case-insensitive) by name.
@@ -46,7 +46,7 @@ image = "content/images/floorplan-logo.png"
 image_alt = "The Floorplan logo: architectural white exterior walls, electric-cyan interior partitions, and quarter-circle door swings forming an FP monogram on a deep blueprint-navy grid."
 image_style = "logo"
 tags = ["C#", ".NET", "Z3"]
-description = "Agent-first Executable Markdown (*.cs.md) specifications, Roslyn 3-tier boundary analyzers, and Z3 formal verification for everyday .NET & C# apps."
+description = "Agent-first VerifiedMark (*.cs.md) specifications, Roslyn 3-tier boundary analyzers, and Z3 formal verification for everyday .NET & C# apps."
 
 [[extra.projects]]
 name = "folio-mcp"
@@ -98,5 +98,15 @@ image = "content/images/terrane-logo.png"
 image_alt = "The Terrane logo: an interlocking isometric hexagon with an emerald-to-teal upper T-plate, a sapphire-to-indigo lower plate, and a glowing gold-to-orange stepped fault seam on deep midnight navy."
 image_style = "logo"
 tags = ["Rust", "WebAssembly", "Z3"]
-description = "Agent-first, SMT-verified systems programming language with Executable Markdown specs, monotonic capability policies, and direct WebAssembly & Cranelift AOT compilation."
+description = "Agent-first, SMT-verified systems programming language with VerifiedMark (*.trn.md) specs, monotonic capability policies, and direct WebAssembly & Cranelift AOT compilation."
+
+[[extra.projects]]
+name = "VerifiedMark"
+url = "https://verifiedmark.westness.cc"
+repo = "https://github.com/bradwestness/verifiedmark"
+image = "content/images/verifiedmark-logo.png"
+image_alt = "The VerifiedMark logo: an embossed crimson wax seal bearing a shield and checkmark pressed onto heavy ivory cotton stationery framed by a double hairline border."
+image_style = "logo"
+tags = ["Open Standard", "Markdown", "Formal Verification"]
+description = "Open, language-agnostic specification for mechanically verifiable Markdown specs — uniting GFM contracts, capability boundaries, and canonical ecosystem profiles (WebAssembly, .NET)."
 +++
