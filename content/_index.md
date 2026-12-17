@@ -1,6 +1,6 @@
 +++
 title = "Projects"
-description = "Open-source Rust and .NET projects by Brad Westness — Celly.Json, Faultline, Ferrous, Floorplan, folio-mcp, OBS HomeRun, Redstart, StrataDB, Terrane, and VerifiedMark."
+description = "Open-source Rust and .NET projects by Brad Westness — Celly.Json, Faultline, Ferrous, Floorplan, folio-mcp, OBS HomeRun, Plimsoll, Redstart, StrataDB, Terrane, and VerifiedMark."
 template = "index.html"
 
 # Keep [[extra.projects]] entries (and the description list above) sorted alphabetically (case-insensitive) by name.
@@ -46,7 +46,7 @@ image = "content/images/floorplan-logo.png"
 image_alt = "The Floorplan logo: a classic architectural blueprint floor plan with crisp white walls, door swings, room fixtures, and dimension lines on a drafting-blue grid."
 image_style = "logo"
 tags = ["C#", ".NET", "Z3"]
-description = "Agent-first VerifiedMark (*.cs.md) specifications, Roslyn 3-tier boundary analyzers, and Z3 formal verification for everyday .NET & C# apps."
+description = "Agent-first VerifiedMark (*.cs.v.md) specifications, Roslyn 3-tier boundary analyzers, and Z3 formal verification for everyday .NET & C# apps."
 
 [[extra.projects]]
 name = "folio-mcp"
@@ -68,6 +68,16 @@ image_alt = "Retro teal-and-cream rabbit-ears CRT television with broadcast wave
 image_style = "logo"
 tags = ["Rust", "Tokio", "Axum"]
 description = "Turns an OBS Studio stream into a virtual HDTV tuner (UPnP/DLNA) for Smart TVs, packaged with MediaMTX in a multi-arch container image."
+
+[[extra.projects]]
+name = "Plimsoll"
+url = "https://plimsoll.westness.cc"
+repo = "https://github.com/bradwestness/plimsoll"
+image = "content/images/plimsoll-logo.png"
+image_alt = "The Plimsoll logo: a brass-framed riveted navy maritime hull plaque featuring a white letter P shaped like a Plimsoll circle bisected by a rust-orange waterline bar alongside a load-line comb."
+image_style = "logo"
+tags = ["Rust", "VerifiedMark", "Z3"]
+description = "VerifiedMark (*.rs.v.md) specifications, capability confinement, and Z3 formal verification for zero-bloat Rust crates."
 
 [[extra.projects]]
 name = "Redstart"
@@ -98,7 +108,7 @@ image = "content/images/terrane-logo.png"
 image_alt = "The Terrane logo: an interlocking isometric hexagon with an emerald-to-teal upper T-plate, a sapphire-to-indigo lower plate, and a glowing gold-to-orange stepped fault seam on deep midnight navy."
 image_style = "logo"
 tags = ["Rust", "WebAssembly", "Z3"]
-description = "Agent-first, SMT-verified systems programming language with VerifiedMark (*.trn.md) specs, monotonic capability policies, and direct WebAssembly & Cranelift AOT compilation."
+description = "Agent-first, SMT-verified systems programming language with VerifiedMark (*.trn.v.md) specs, monotonic capability policies, and direct WebAssembly & Cranelift AOT compilation."
 
 [[extra.projects]]
 name = "VerifiedMark"
@@ -108,5 +118,5 @@ image = "content/images/verifiedmark-logo.png"
 image_alt = "The VerifiedMark logo: an embossed crimson wax seal bearing a shield and checkmark pressed onto heavy ivory cotton stationery framed by a double hairline border."
 image_style = "logo"
 tags = ["Open Standard", "Markdown", "Formal Verification"]
-description = "Open, language-agnostic specification for mechanically verifiable Markdown specs — uniting GFM contracts, capability boundaries, and canonical ecosystem profiles (WebAssembly, .NET)."
+description = "Open, language-agnostic specification for mechanically verifiable Markdown specs — uniting GFM contracts, capability boundaries, and canonical ecosystem profiles (WebAssembly, .NET, Rust)."
 +++
