@@ -1,9 +1,19 @@
 +++
 title = "Projects"
-description = "Open-source Rust and .NET projects by Brad Westness — Celly.Json, Faultline, Ferrous, Floorplan, folio-mcp, OBS HomeRun, Plimsoll, Redstart, StrataDB, Terrane, and VerifiedMark."
+description = "Open-source projects by Brad Westness include Antivenin, Celly.Json, Faultline, Ferrous, Floorplan, folio-mcp, OBS HomeRun, Plimsoll, Portafilter, Redstart, Storeypole, StrataDB, Terrane, and VerifiedMark."
 template = "index.html"
 
 # Keep [[extra.projects]] entries (and the description list above) sorted alphabetically (case-insensitive) by name.
+
+[[extra.projects]]
+name = "Antivenin"
+url = "https://antivenin.westness.cc"
+repo = "https://github.com/bradwestness/antivenin"
+image = "content/images/antivenin-cover.webp"
+image_alt = "An illustrated green snake coiled around a fence in front of a red barn."
+image_style = "logo"
+tags = ["Python", "VerifiedMark", "pytest"]
+description = "Executable VerifiedMark specs for Python, with Z3 contract proofs and a pytest plugin that runs Markdown examples alongside Python tests."
 
 [[extra.projects]]
 name = "Celly.Json"
@@ -80,6 +90,16 @@ tags = ["Rust", "VerifiedMark", "Z3"]
 description = "VerifiedMark (*.rs.v.md) specifications, capability confinement, and Z3 formal verification for zero-bloat Rust crates."
 
 [[extra.projects]]
+name = "Portafilter"
+url = "https://portafilter.westness.cc"
+repo = "https://github.com/bradwestness/portafilter"
+image = "content/images/portafilter-cover.webp"
+image_alt = "A steel espresso portafilter filled with ground coffee on a dark counter."
+image_style = "logo"
+tags = ["TypeScript", "Deno", "VerifiedMark"]
+description = "VerifiedMark specs for TypeScript and JavaScript, with Z3 contract proofs and deterministic HTTP and clock scenarios in Deno."
+
+[[extra.projects]]
 name = "Redstart"
 url = "https://redstart.westness.cc"
 repo = "https://github.com/bradwestness/redstart"
@@ -89,6 +109,16 @@ image_alt = "The Redstart logo: a minimalist white soaring bird with a flame-ora
 image_style = "logo"
 tags = ["Rust", "Android", "Tailscale"]
 description = "Tailscale-native ACP host bridge and Android Jetpack Compose client powered by Rust and UniFFI for talking to local coding agents from your phone."
+
+[[extra.projects]]
+name = "Storeypole"
+url = "https://storeypole.westness.cc"
+repo = "https://github.com/bradwestness/storeypole"
+image = "content/images/storeypole-cover.webp"
+image_alt = "A marked wooden storey pole and a string line next to a red brick wall."
+image_style = "logo"
+tags = ["Go", "VerifiedMark", "Z3"]
+description = "Draft VerifiedMark tooling for Go that generates native tests from Markdown examples and proves supported contracts with Z3."
 
 [[extra.projects]]
 name = "StrataDB"
