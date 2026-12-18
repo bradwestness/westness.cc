@@ -1,6 +1,6 @@
 base_url = "https://westness.cc"
 title = "westness.cc"
-description = "Open-source Rust and .NET projects by Brad Westness — Celly.Json, Faultline, Ferrous, Floorplan, folio-mcp, OBS HomeRun, Plimsoll, Redstart, StrataDB, Terrane, and VerifiedMark."
+description = "Open-source projects by Brad Westness include Antivenin, Celly.Json, Faultline, Ferrous, Floorplan, folio-mcp, OBS HomeRun, Plimsoll, Portafilter, Redstart, Storeypole, StrataDB, Terrane, and VerifiedMark."
 default_language = "en"
 compile_sass = false
 build_search_index = false
