@@ -1,0 +1,51 @@
+<!-- @params seo_html: raw, year: bytes, track_html: raw, tabs_html: raw, max_idx: int, panels_html: raw -->
+@extends('layouts/base.trn.html')
+@slot('seo')@raw(seo_html)@endslot
+@slot('year'){{ year }}@endslot
+@slot('content')
+<section id="projects" class="projects-section container wide" aria-labelledby="projects-heading">
+    <header class="section-heading">
+        <p class="section-kicker">Brad Westness</p>
+        <h1 id="projects-heading">Open-Source Projects</h1>
+        <p class="section-subtitle">Developer tools, compiler analyzers, and self-hosted software.</p>
+    </header>
+
+    <div class="album-showcase" data-album-showcase>
+        <div class="album-stage" data-album-stage tabindex="0" role="region" aria-roledescription="carousel" aria-label="Open-source project showcase">
+            <div class="album-track" data-album-track>
+@raw(track_html)
+            </div>
+        </div>
+
+        <div class="album-controls">
+            <div class="scrubber-labels" role="tablist" aria-label="Projects">
+@raw(tabs_html)
+            </div>
+
+            <div class="album-scrubber-bar">
+                <button type="button" class="scrubber-btn" data-album-prev aria-label="Previous project" title="Previous project">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+
+                <input
+                    type="range"
+                    class="album-scrubber"
+                    data-album-scrubber
+                    min="0"
+                    max="{{ max_idx }}"
+                    step="0.001"
+                    value="0"
+                    aria-label="Scrub through projects" />
+
+                <button type="button" class="scrubber-btn" data-album-next aria-label="Next project" title="Next project">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="album-details">
+@raw(panels_html)
+        </div>
+    </div>
+</section>
+@endslot

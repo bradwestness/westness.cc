@@ -1,0 +1,262 @@
+; Cover-Flow DOM state synchronization & RAF animation (`westness_site_client/render`).
+(module westness_site_client/render
+  (use std/alloc/str_buf as sb)
+  (use ext/browser/js as js)
+  (use ext/browser/ux as ux)
+  (use westness_site_client/math as m)
+
+  (fn concat2
+    (params (ref a bytes) (ref b bytes))
+    (eff alloc)
+    (ret bytes)
+    (body
+      (let out (call sb::str_buf_new 64))
+      (do (call sb::str_buf_push_bytes out a))
+      (do (call sb::str_buf_push_bytes out b))
+      (ret (call sb::str_buf_finish out))))
+
+  (fn i64_to_str
+    (params (val v i64))
+    (eff alloc)
+    (ret bytes)
+    (body
+      (let out (call sb::str_buf_new 16))
+      (do (call sb::str_buf_push_i64 out v))
+      (ret (call sb::str_buf_finish out))))
+
+  (fn set_class_active
+    (params (val el i64) (val active bool))
+    (eff alloc dom)
+    (ret unit)
+    (body
+      (let cl (call js::get el "classList"))
+      (if (gt cl 0)
+        (then
+          (if active
+            (then (do (call js::drop (call js::call1_str cl "add" "is-active"))))
+            (else (do (call js::drop (call js::call1_str cl "remove" "is-active")))))
+          (do (call js::drop cl))))
+      (ret unit)))
+
+  (fn sync_items_meta
+    (params (val idx i64) (val count i64))
+    (eff alloc dom)
+    (req (and (ge count 0) (le count 128)))
+    (ret unit)
+    (body
+      (let items (call js::get js::JS_STATE "items"))
+      (if (le items 0) (then (do (call js::drop items)) (ret unit)))
+      (let_mut i 0)
+      (while (inv (and (ge i 0) (le i count))) (decreases (sub count i)) (lt i count)
+        (let item (call js::get_idx items i))
+        (if (gt item 0)
+          (then
+            (let is_cur (eq i idx))
+            (do (call set_class_active item is_cur))
+            (if is_cur
+              (then (do (call js::drop (call js::call2_str item "setAttribute" "aria-current" "true"))))
+              (else (do (call js::drop (call js::call1_str item "removeAttribute" "aria-current")))))
+            (let name (call js::to_str_drop (call js::call1_str item "getAttribute" "data-album-name")))
+            (if (gt (len name) 0)
+              (then
+                (let lbl (call concat2 (select is_cur "Open " "Select ") name))
+                (do (call js::drop (call js::call2_str item "setAttribute" "aria-label" lbl)))
+                (do (call js::drop (call js::call2_str item "setAttribute" "title" lbl)))))
+            (do (call js::drop item))))
+        (set i (add i 1)))
+      (do (call js::drop items))
+      (ret unit)))
+
+  (fn sync_tabs_and_panels
+    (params (val idx i64))
+    (eff alloc dom)
+    (ret unit)
+    (body
+      (let tabs (call js::get js::JS_STATE "tabs"))
+      (if (gt tabs 0)
+        (then
+          (let tn (call m::clamp_i64 (call js::get_i64 tabs "length") 0 128))
+          (let_mut i 0)
+          (while (inv (and (ge i 0) (le i tn))) (decreases (sub tn i)) (lt i tn)
+            (let tab (call js::get_idx tabs i))
+            (if (gt tab 0)
+              (then
+                (let is_cur (eq i idx))
+                (do (call set_class_active tab is_cur))
+                (do (call js::drop (call js::call2_str tab "setAttribute" "aria-selected" (select is_cur "true" "false"))))
+                (do (call js::drop tab))))
+            (set i (add i 1)))
+          (do (call js::drop tabs))))
+      (let panels (call js::get js::JS_STATE "panels"))
+      (if (gt panels 0)
+        (then
+          (let pn (call m::clamp_i64 (call js::get_i64 panels "length") 0 128))
+          (let_mut j 0)
+          (while (inv (and (ge j 0) (le j pn))) (decreases (sub pn j)) (lt j pn)
+            (let panel (call js::get_idx panels j))
+            (if (gt panel 0)
+              (then
+                (let is_cur (eq j idx))
+                (do (call set_class_active panel is_cur))
+                (do (call js::set_bool panel "inert" (not is_cur)))
+                (if is_cur
+                  (then (do (call js::drop (call js::call1_str panel "removeAttribute" "aria-hidden"))))
+                  (else (do (call js::drop (call js::call2_str panel "setAttribute" "aria-hidden" "true")))))
+                (do (call js::drop panel))))
+            (set j (add j 1)))
+          (do (call js::drop panels))))
+      (ret unit)))
+
+  (fn sync_active_meta
+    (params (val idx i64))
+    (eff alloc dom)
+    (ret unit)
+    (body
+      (let count (call m::clamp_i64 (call js::get_i64 js::JS_STATE "count") 0 128))
+      (let max_idx (call m::clamp_i64 (call js::get_i64 js::JS_STATE "maxIdx") 0 127))
+      (let ci (call m::clamp_i64 idx 0 max_idx))
+      (do (call js::set_num js::JS_STATE "activeIdx" ci))
+      (let counter (call js::get js::JS_STATE "counter"))
+      (if (gt counter 0)
+        (then
+          (do (call js::set_str counter "textContent" (call m::format_counter ci count)))
+          (do (call js::drop counter))))
+      (let prev_b (call js::get js::JS_STATE "prevBtn"))
+      (if (gt prev_b 0)
+        (then
+          (do (call js::set_bool prev_b "disabled" (le ci 0)))
+          (do (call js::drop prev_b))))
+      (let next_b (call js::get js::JS_STATE "nextBtn"))
+      (if (gt next_b 0)
+        (then
+          (do (call js::set_bool next_b "disabled" (ge ci max_idx)))
+          (do (call js::drop next_b))))
+      (do (call sync_items_meta ci count))
+      (do (call sync_tabs_and_panels ci))
+      (ret unit)))
+
+  (fn render_pos
+    (params (val pos_m i64))
+    (eff alloc dom)
+    (ret unit)
+    (body
+      (let count (call m::clamp_i64 (call js::get_i64 js::JS_STATE "count") 0 128))
+      (let max_idx (call m::clamp_i64 (call js::get_i64 js::JS_STATE "maxIdx") 0 127))
+      (let pm (call m::clamp_i64 pos_m 0 (mul max_idx 1000)))
+      (let items (call js::get js::JS_STATE "items"))
+      (let_mut cover_w 220)
+      (if (and (gt items 0) (gt count 0))
+        (then
+          (let first (call js::get_idx items 0))
+          (if (gt first 0)
+            (then
+              (let ow (call js::get_i64 first "offsetWidth"))
+              (if (and (ge ow 40) (le ow 2000)) (then (set cover_w ow)))
+              (do (call js::drop first))))
+          (let_mut i 0)
+          (while (inv (and (ge i 0) (le i count))) (decreases (sub count i)) (lt i count)
+            (let item (call js::get_idx items i))
+            (if (gt item 0)
+              (then
+                (let st (call js::get item "style"))
+                (if (gt st 0)
+                  (then
+                    (let dm (sub (mul i 1000) pm))
+                    (do (call js::set_str st "transform" (call m::format_cover_transform dm cover_w)))
+                    (do (call js::set_str st "opacity" (call m::format_cover_opacity dm)))
+                    (do (call js::set_str st "zIndex" (call i64_to_str (call m::cover_z_index dm))))
+                    (do (call js::drop st))))
+                (do (call js::drop item))))
+            (set i (add i 1)))))
+      (do (call js::drop items))
+      (let scrubber (call js::get js::JS_STATE "scrubber"))
+      (if (gt scrubber 0)
+        (then
+          (if (not (call js::get_bool js::JS_STATE "scrubbing"))
+            (then (do (call js::set_str scrubber "value" (call m::format_fixed pm 3)))))
+          (let ss (call js::get scrubber "style"))
+          (if (gt ss 0)
+            (then
+              (do (call js::drop (call js::call2_str ss "setProperty" "--scrubber-progress" (call m::format_scrubber_pct pm max_idx))))
+              (do (call js::drop ss))))
+          (do (call js::drop scrubber))))
+      (let nearest (call m::clamp_i64 (call m::round_milli pm) 0 max_idx))
+      (if (ne nearest (call js::get_i64 js::JS_STATE "activeIdx"))
+        (then (do (call sync_active_meta nearest))))
+      (ret unit)))
+
+  (fn schedule_raf
+    (params)
+    (eff alloc dom)
+    (ret unit)
+    (body
+      (let raf_id (call js::get_i64 js::JS_STATE "rafId"))
+      (if (gt raf_id 0) (then (ret unit)))
+      (let tf (call js::get js::JS_STATE "tickFn"))
+      (if (gt tf 0)
+        (then
+          (let nid (call js::to_i64_drop (call js::call1 js::JS_WIN "requestAnimationFrame" tf)))
+          (do (call js::set_num js::JS_STATE "rafId" nid))
+          (do (call js::drop tf))))
+      (ret unit)))
+
+  (fn tick_frame
+    (params)
+    (eff alloc dom)
+    (ret unit)
+    (body
+      (do (call js::set_num js::JS_STATE "rafId" 0))
+      (let max_idx (call m::clamp_i64 (call js::get_i64 js::JS_STATE "maxIdx") 0 127))
+      (let max_m (mul max_idx 1000))
+      (let cur_p (call m::clamp_i64 (call js::get_i64 js::JS_STATE "curPos") 0 max_m))
+      (let tgt_p (call m::clamp_i64 (call js::get_i64 js::JS_STATE "tgtPos") 0 max_m))
+      (let diff (sub tgt_p cur_p))
+      (let abs_d (select (lt diff 0) (sub 0 diff) diff))
+      (if (or (call ux::match_media "(prefers-reduced-motion: reduce)") (lt abs_d 2))
+        (then
+          (do (call js::set_num js::JS_STATE "curPos" tgt_p))
+          (do (call render_pos tgt_p))
+          (ret unit)))
+      (let raw_step (div (mul diff 18) 100))
+      (let step (select (ne raw_step 0) raw_step (select (gt diff 0) 1 -1)))
+      (let next_p (call m::clamp_i64 (add cur_p step) 0 max_m))
+      (do (call js::set_num js::JS_STATE "curPos" next_p))
+      (do (call render_pos next_p))
+      (do (call schedule_raf))
+      (ret unit)))
+
+  (fn animate_to
+    (params (val next_m i64))
+    (eff alloc dom)
+    (ret unit)
+    (body
+      (let max_idx (call m::clamp_i64 (call js::get_i64 js::JS_STATE "maxIdx") 0 127))
+      (let tgt (call m::clamp_i64 next_m 0 (mul max_idx 1000)))
+      (do (call js::set_num js::JS_STATE "tgtPos" tgt))
+      (if (call ux::match_media "(prefers-reduced-motion: reduce)")
+        (then
+          (do (call js::set_num js::JS_STATE "curPos" tgt))
+          (do (call render_pos tgt))
+          (ret unit)))
+      (do (call schedule_raf))
+      (ret unit)))
+
+  (fn set_immediate
+    (params (val next_m i64))
+    (eff alloc dom)
+    (ret unit)
+    (body
+      (let raf_id (call js::get_i64 js::JS_STATE "rafId"))
+      (if (gt raf_id 0)
+        (then
+          (let id_h (call js::num raf_id))
+          (do (call js::drop (call js::call1 js::JS_WIN "cancelAnimationFrame" id_h)))
+          (do (call js::drop id_h))
+          (do (call js::set_num js::JS_STATE "rafId" 0))))
+      (let max_idx (call m::clamp_i64 (call js::get_i64 js::JS_STATE "maxIdx") 0 127))
+      (let clamped (call m::clamp_i64 next_m 0 (mul max_idx 1000)))
+      (do (call js::set_num js::JS_STATE "curPos" clamped))
+      (do (call js::set_num js::JS_STATE "tgtPos" clamped))
+      (do (call render_pos clamped))
+      (ret unit)))
+)

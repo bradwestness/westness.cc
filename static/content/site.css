@@ -943,6 +943,27 @@ body > footer.site-footer {
     margin: 0;
 }
 
+.site-footer .footer-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.site-footer .footer-credit a {
+    color: var(--pico-muted-color);
+    text-decoration: underline;
+    text-decoration-color: var(--pf-hairline-strong);
+    text-underline-offset: 2px;
+    transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.site-footer .footer-credit a:hover {
+    color: var(--pf-ink);
+    text-decoration-color: var(--pf-ink);
+}
+
 @media (max-width: 639px) {
     .site-header nav {
         min-height: 0;

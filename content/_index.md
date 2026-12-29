@@ -1,7 +1,6 @@
 +++
 title = "Projects"
 description = "Open-source projects by Brad Westness include Antivenin, Celly.Json, Faultline, Ferrous, Floorplan, folio-mcp, OBS HomeRun, Plimsoll, Portafilter, Redstart, Storeypole, StrataDB, Terrane, and VerifiedMark."
-template = "index.html"
 
 # Keep [[extra.projects]] entries (and the description list above) sorted alphabetically (case-insensitive) by name.
 
