@@ -1,2 +1,5 @@
 public/
 static/processed_images/
+.terrane/
+.trn/build/
+client/.trn/build/
