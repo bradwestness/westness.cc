@@ -1,7 +1,8 @@
 # westness_site/render
 
-Pure, Z3-verified (`Only: alloc`) HTML, OpenGraph/Twitter SEO, Schema.org `@graph` JSON-LD,
-and `sitemap.xml` renderers for `westness.cc`.
+Pure, Z3-verified (`Only: alloc`) HTML, OpenGraph/Twitter SEO (`ext/slipform/feed::blog_og_meta`),
+Schema.org `@graph` JSON-LD, `sitemap.xml`, and build-time internal link & `#anchor` auditing
+(`ext/slipform/site_index::ssg_check_links`) renderers for `westness.cc`.
 
 ## Permissions
 - Only: `alloc`
@@ -46,9 +47,10 @@ Renders `<article class="project-detail" role="tabpanel">` panels for every proj
 
 ### `render_index_seo_html(desc: bytes, blob: bytes, count: int) -> bytes`
 
-Renders `<title>`, meta description, canonical, OpenGraph, Twitter Card, and Schema.org `@graph`
-(`Person`, `WebSite`, `CollectionPage` + `ItemList` of `SoftwareSourceCode`) JSON-LD tags for the
-homepage.
+Renders `<title>`, meta description, canonical, OpenGraph, Twitter Card (via
+`ext/slipform/feed::blog_og_meta` plus `og:locale`, `og:image:type`/`width`/`height`/`alt`, and
+`twitter:image:alt`), and Schema.org `@graph` (`Person`, `WebSite`, `CollectionPage` + `ItemList`
+of `SoftwareSourceCode`) JSON-LD tags for the homepage.
 
 - Given `count >= 0`
 - Returns `len(result) >= 64`
@@ -64,3 +66,31 @@ Renders `<title>`, meta description, and `noindex` meta tag for `404.html`.
 Renders `sitemap.xml` for `https://westness.cc/`.
 
 - Returns `len(result) >= 32`
+
+### `collect_html_ids(slug: bytes, html: bytes) -> bytes`
+
+Scans rendered `html` for `id="..."` attributes and returns tab-delimited `<slug>\t<id>\n` rows
+suitable for `ext/slipform/site_index::ssg_check_links`.
+
+- Returns `len(result) >= 0`
+
+| slug | html | returns |
+| --- | --- | --- |
+| "Home" | "" | "" |
+| "Home" | "<main id=\"content\"><h1 id=\"top\">Hi</h1></main>" | "Home\tcontent\nHome\ttop\n" |
+| "Home" | "<div data-id=\"skip\" id=\"ok\"></div>" | "Home\tok\n" |
+
+### `audit_site_links(idx_html: bytes, html_404: bytes, disc_html: bytes, extra_pages_nl: bytes) -> bytes`
+
+Audits all internal `href="..."` links and `#anchor` fragments across `Home`, `404`, and `discord`
+rendered HTML pages via `ext/slipform/site_index::ssg_check_links` using all collected `id="..."`
+attributes and `extra_pages_nl` static asset paths. Returns newline-delimited broken link
+diagnostics, or `""` when every internal link and anchor resolves cleanly.
+
+- Returns `len(result) >= 0`
+
+| idx_html | html_404 | disc_html | extra_pages_nl | returns |
+| --- | --- | --- | --- | --- |
+| "<a href=\"#content\">Skip</a><main id=\"content\"></main>" | "<a href=\"/\">Home</a>" | "<a href=\"https://discord.gg/x\">Join</a>" | "" | "" |
+| "<a href=\"#missing\">Bad</a>" | "" | "" | "" | "Home: broken link '#missing'\n" |
+| "<a href=\"/nope/\">Bad</a>" | "" | "" | "" | "Home: broken link '/nope/'\n" |

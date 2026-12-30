@@ -6,7 +6,7 @@ Source for [westness.cc](https://westness.cc) — Brad Westness's open-source pr
 
 ### Prerequisites
 
-- [Terrane](https://terrane.westness.cc/) `1.0.0` (e.g., `curl -fsSL https://raw.githubusercontent.com/bradwestness/terrane/main/install.sh | sh`)
+- [Terrane](https://terrane.westness.cc/) `1.1.0` (e.g., `curl -fsSL https://raw.githubusercontent.com/bradwestness/terrane/main/install.sh | sh`)
 - `z3` (for VerifiedMark SMT contract verification)
 
 ### Commands
@@ -22,8 +22,11 @@ mkdir -p public/wasm .terrane
 terrane build client -o public/wasm/site.wasm
 terrane build . --native -o .terrane/westness-site
 
-# Generate the static site into public/
+# Generate the static site into public/ (with Slipform 1.1 build-time internal link & #anchor auditing)
 ./.terrane/westness-site --out public
+
+# Build and start the zero-Node Slipform live-reload preview server (default port 8080)
+./.terrane/westness-site --out public --serve --port 8080
 ```
 
 ## Managing Projects
