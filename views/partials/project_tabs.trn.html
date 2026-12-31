@@ -1,0 +1,3 @@
+<!-- @params projects: Project[] -->
+@each (p in projects)                <button type="button" role="tab" class="scrubber-tab@if (loop.first) is-active@endif" data-album-tab="{{ loop.index }}" data-label="{{ p.name }}" aria-selected="{{ loop.first }}" aria-controls="project-panel-{{ loop.index }}">{{ p.name }}</button>
+@endeach
