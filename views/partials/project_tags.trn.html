@@ -1,0 +1,5 @@
+<!-- @params tags_nl: bytes -->
+@if (tags_nl)                <ul class="project-card-tags" aria-label="Technologies">
+@each (tag in tags_nl)                    <li>{{ tag }}</li>
+@endeach                </ul>
+@endif

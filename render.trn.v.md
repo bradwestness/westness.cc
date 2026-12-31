@@ -1,8 +1,9 @@
 # westness_site/render
 
-Pure, Z3-verified (`Only: alloc`) HTML, OpenGraph/Twitter SEO (`ext/slipform/feed::blog_og_meta`),
-Schema.org `@graph` JSON-LD, `sitemap.xml`, and build-time internal link & `#anchor` auditing
-(`ext/slipform/site_index::ssg_check_links`) renderers for `westness.cc`.
+Pure, Z3-verified (`Only: alloc`) typed `Project` model builders, Tarmac Cover-Flow HTML
+partial renderers (`views/partials/project_{tabs,panels,tags}`), OpenGraph/Twitter SEO
+(`ext/slipform/feed::blog_og_meta`), Schema.org `@graph` JSON-LD, `sitemap.xml`, and build-time
+internal link & `#anchor` auditing (`ext/slipform/site_index::ssg_check_links`) for `westness.cc`.
 
 ## Permissions
 - Only: `alloc`
@@ -21,6 +22,16 @@ Schema.org `@graph` JSON-LD, `sitemap.xml`, and build-time internal link & `#anc
 - Overflow: checked
 
 ## Behavior
+
+### `make_project(rec: bytes, idx: int, count: int, picture_html: bytes) -> westness_site/models::Project`
+
+Converts a single `\x1e`-delimited project record `rec` at 0-based position `idx` of `count`
+(plus optional pre-rendered responsive `<picture>` HTML) into a typed `westness_site/models::Project`
+struct with normalized Tarmac-rendered tags HTML (`views/partials/project_tags`), stripped host,
+and zero-padded 2-digit index label.
+
+- Given `idx >= 0 and count >= 0`
+- Unchecked: `typed struct construction for Tarmac views`
 
 ### `render_tabs_html(blob: bytes) -> bytes`
 

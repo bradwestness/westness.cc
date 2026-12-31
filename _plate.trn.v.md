@@ -18,6 +18,20 @@ zero hand-written UI JS.
 ## Entrypoint
 - `main`
 
+## Models
+
+### `Project`
+- `name: string`
+- `url: string`
+- `repo: string`
+- `post: string`
+- `host: string`
+- `description: string`
+- `tags_html: string`
+- `index_label: string`
+- `image_style: string`
+- `picture_html: string`
+
 ## Limits
 - Wasm size: <= 768 KB
 - Memory: <= 128 MB

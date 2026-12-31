@@ -1,4 +1,4 @@
-<!-- @params seo_html: raw, year: bytes, track_html: raw, tabs_html: raw, max_idx: int, panels_html: raw -->
+<!-- @params seo_html: raw, year: bytes, projects: Project[], max_idx: int -->
 @extends('layouts/base.trn.html')
 @slot('seo')@raw(seo_html)@endslot
 @slot('year'){{ year }}@endslot
@@ -13,13 +13,13 @@
     <div class="album-showcase" data-album-showcase>
         <div class="album-stage" data-album-stage tabindex="0" role="region" aria-roledescription="carousel" aria-label="Open-source project showcase">
             <div class="album-track" data-album-track>
-@raw(track_html)
+@include('partials/project_track.trn.html')
             </div>
         </div>
 
         <div class="album-controls">
             <div class="scrubber-labels" role="tablist" aria-label="Projects">
-@raw(tabs_html)
+@include('partials/project_tabs.trn.html')
             </div>
 
             <div class="album-scrubber-bar">
@@ -44,7 +44,7 @@
         </div>
 
         <div class="album-details">
-@raw(panels_html)
+@include('partials/project_panels.trn.html')
         </div>
     </div>
 </section>

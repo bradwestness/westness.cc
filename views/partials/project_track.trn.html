@@ -1,0 +1,3 @@
+<!-- @params projects: Project[] -->
+@each (p in projects)                <a class="album-cover@if (p.image_style == 'logo') is-logo@elseif (p.image_style == 'banner') is-banner@endif@if (loop.first) is-active@endif" href="{{ default(p.url, p.repo) }}" target="_blank" rel="noopener" draggable="false" data-album-item="{{ loop.index }}" data-album-name="{{ p.name }}" aria-label="@if (loop.first)Open@endif@if (!loop.first)Select@endif {{ p.name }}" title="@if (loop.first)Open@endif@if (!loop.first)Select@endif {{ p.name }}"@if (loop.first) aria-current="true"@endif><span class="album-art">@if (p.picture_html)@raw(p.picture_html)@else<span class="placeholder">{{ p.name }}</span>@endif</span></a>
+@endeach
